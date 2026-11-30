@@ -389,7 +389,7 @@ median over 144–220 episodes per phase.
 - Plans 34, 37, 17 (D, E, F; evening/night): not yet measured. 12 night windows are being pulled
   (`debug/pull_tna_7111_night.sh`).
 - Engine change: a plan may now carry its own ring order (`atsc/sim/nema.py` `Plan.rings`, applied at the cycle
-  start). Without it, behaviour is unchanged. Engine tests: 22 passed. A 137 attempt-8 regression run is under way.
+  start). Without it, behaviour is unchanged. Engine tests: 22 passed. 137 regression (validate.py run on its 20 validation days): sim_splitstats.csv byte-identical to attempt 8 (2026-11-30).
 
 **Plans:** chosen by the controller's own plan number (Split Monitor band label) — 10 = A, 11 = B, 20 = C, 34 = D,
 37 = E, 17 = F, 31 = G.
