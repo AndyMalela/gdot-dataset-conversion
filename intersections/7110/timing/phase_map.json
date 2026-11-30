@@ -1,0 +1,20 @@
+{
+ "signal_id": "7110",
+ "source": "GDOT ATSPM approach table (intersections/7110/config/approaches.csv): P2 = Peachtree SB, P6 = Peachtree NB; only the Peachtree through movements exist in the 7111 model",
+ "phases": [
+  {
+   "phase": 2,
+   "approach": "SB",
+   "move": "T",
+   "type": "protected",
+   "desc": "SR 9 Peachtree SB"
+  },
+  {
+   "phase": 6,
+   "approach": "NB",
+   "move": "T",
+   "type": "protected",
+   "desc": "SR 9 Peachtree NB"
+  }
+ ]
+}

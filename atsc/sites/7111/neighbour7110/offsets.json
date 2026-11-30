@@ -1,0 +1,80 @@
+{
+ "source": "offsets.py (docstring)",
+ "feeding_phase": 2,
+ "offset_s": {
+  "N10": 105.3,
+  "N11": 111.6,
+  "N20": 102.0,
+  "N31": 102.5
+ },
+ "rows": [
+  {
+   "plan_7111": "A",
+   "plan_nb": "N10",
+   "cycle": 140,
+   "P2": {
+    "pairs": 24,
+    "delta_s": 139.1,
+    "spread_s": 9.2,
+    "offset_s": 105.3
+   },
+   "P6": {
+    "pairs": 22,
+    "delta_s": 6.4,
+    "spread_s": 4.0,
+    "offset_s": 112.8
+   }
+  },
+  {
+   "plan_7111": "B",
+   "plan_nb": "N11",
+   "cycle": 140,
+   "P2": {
+    "pairs": 44,
+    "delta_s": 0.6,
+    "spread_s": 6.6,
+    "offset_s": 111.6
+   },
+   "P6": {
+    "pairs": 44,
+    "delta_s": 4.9,
+    "spread_s": 0.2,
+    "offset_s": 116.2
+   }
+  },
+  {
+   "plan_7111": "C",
+   "plan_nb": "N20",
+   "cycle": 140,
+   "P2": {
+    "pairs": 44,
+    "delta_s": 131.4,
+    "spread_s": 5.3,
+    "offset_s": 102.0
+   },
+   "P6": {
+    "pairs": 44,
+    "delta_s": 133.5,
+    "spread_s": 1.0,
+    "offset_s": 104.4
+   }
+  },
+  {
+   "plan_7111": "G",
+   "plan_nb": "N31",
+   "cycle": 160,
+   "P2": {
+    "pairs": 53,
+    "delta_s": 1.2,
+    "spread_s": 8.8,
+    "offset_s": 102.5
+   },
+   "P6": {
+    "pairs": 40,
+    "delta_s": 154.6,
+    "spread_s": 5.5,
+    "offset_s": 114.2
+   }
+  }
+ ]
+}

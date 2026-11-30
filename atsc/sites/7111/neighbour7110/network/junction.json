@@ -1,0 +1,19 @@
+{
+ "signal_id": "7110",
+ "net_file": "../../network/7111.net.xml",
+ "tls": [
+  "7110"
+ ],
+ "approaches": [
+  {
+   "edge": "P11_nb",
+   "label": "NB",
+   "heading_deg": 10
+  },
+  {
+   "edge": "PN_in",
+   "label": "SB",
+   "heading_deg": 190
+  }
+ ]
+}

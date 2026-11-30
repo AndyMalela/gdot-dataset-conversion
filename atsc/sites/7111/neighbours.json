@@ -1,0 +1,12 @@
+{
+ "signals": [
+  {
+   "dir": "neighbour7110",
+   "tls": "7110"
+  },
+  {
+   "dir": "neighbour7112",
+   "tls": "7112"
+  }
+ ]
+}

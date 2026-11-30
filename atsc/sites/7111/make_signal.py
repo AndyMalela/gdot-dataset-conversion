@@ -154,6 +154,11 @@ def main():
             "phase7": "placeholder, never called",
         },
     }
+    if (HERE / "neighbours.json").exists():          # coordinated with the simulated neighbours: absolute offset 0
+        for p in out["plans"].values():
+            p["offset_s"] = 0.0
+        out["notes"]["offsets"] = ("7111's plans at absolute offset 0; the neighbours' offsets are relative to it "
+                                   "(offsets.py)")
     (HERE / "signal.json").write_text(json.dumps(out, indent=1))
     print("plans", {k: (p["cycle"], p.get("rings")) for k, p in plans.items()})
     print("unmeasured lead:", unmeasured, "skipped bands:", dict(unknown))

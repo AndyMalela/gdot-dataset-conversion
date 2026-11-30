@@ -495,3 +495,35 @@ Read with `tools/atspm_timing.py` (the 137 tool), 15-min windows with pedestrian
 - **Resulting minimum greens with a pedestrian:** P2 25.6 s, P6 18.7 s, P4 31.5 s (max green 32.2 s), P8 24.8 s.
 - **Cross-check, kept but not used:** the 15-min windows (0.86 s/px) give min greens ~0.4 s longer and yellows ~0.4 s
   shorter than the 5-min windows (0.3 s/px). The finer 5-min reads stay in `signal.json`.
+
+### 5e. Neighbour signals (2026-11-30)
+
+**`make_neighbours.py`** writes `neighbour7110/`, `neighbour7112/` and `neighbours.json`.
+- Each neighbour is a Peachtree-only signal, **pretimed** at the time the field gives its side phases.
+  - Side-phase time per cycle = median over train days of GDOT's average split × (1 − skip share), from the Split
+    Monitor, per controller plan number.
+  - P2 and P6 take the rest of GDOT's cycle.
+  - A side phase with less than yellow + red + 1 s per cycle gives its time to Peachtree. Examples: 7110 P3 and P5 in
+    plan 10.
+  - **DEVIATION** (disclosed): the neighbours' cycle-to-cycle variation is replaced by its average. Their side
+    streets carry no traffic.
+- **Plans are keyed by controller plan number.** At 7110 several numbers share one letter: same programmed splits,
+  different offsets. The numbers and cycles match 7111's: 10/11/20 = 140 s, 31 = 160 s, 34 = 130 s, 37 and 17 = 120 s.
+- **Phase maps:** `intersections/7110/timing/phase_map.json` and `intersections/7112/timing/phase_map.json` (P2 =
+  Peachtree SB, P6 = Peachtree NB, from GDOT's approach tables).
+- **Engine check:** a pretimed plan runs as intended; phases without a split are skipped.
+
+**`offsets.py`** — offsets from the same-window T&A charts (train days), as at 137/138.
+- Reference: the end of the Peachtree green that feeds 7111 (7110 P2 southbound, 7112 P6 northbound) against the same
+  direction at 7111. 7111's plans sit at absolute offset 0.
+- The other direction is a check. Preliminary (pull 178/208):
+  - **7112:** P2 and P6 give the same offset within 0.5 s.
+  - **7110:** P2 and P6 differ by 3–12 s, because the pretimed P1/P5 differ from the field cycle by cycle.
+  - Spread within plan: 0.2–9 s.
+- Windows where 7110's plan number differs from 7111's are skipped (2026-09-23 afternoon).
+
+**Smoke run with the neighbours** (2026-09-16 07–10 h): 7,726 vehicles, 0 teleports, mean delay 31.9 s.
+- NB through delay went from 13.8 to 21.7 s. A vehicle's delay counts its whole trip, so the stop at 7112 or 7110 is
+  included.
+- **Open for TEST_PLAN** (before testing): score delay over the whole trip (as at 137, where 138's stop was
+  included) or at 7111 only. Corridor delay is reported anyway.
