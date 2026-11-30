@@ -1,0 +1,10 @@
+Signal:        7111
+Intersection:  SR 9  @  Collier Road
+Source:        GDOT ATSPM, Timing and Actuation charts (https://traffic.dot.ga.gov/ATSPM/DefaultCharts)
+Windows:       49 parsed across 4 day(s): 2026-08-31, 2026-09-10, 2026-09-24, 2026-10-07
+Charts found:  Phase_1 Phase_2 Phase_3 Phase_4 Phase_5 Phase_6 Phase_8 Overlap_1 Overlap_2 Overlap_3 Overlap_4 Overlap_5 Overlap_6 Overlap_8
+Resolution:    ~0.29 s per pixel
+Notes:         durations are quantised to the pixel size; truncated=1 means the
+               interval touches the window edge (excluded from medians).
+               cycle_s_est = median green-start spacing across phases.
+Updated:       2026-11-30 15:12

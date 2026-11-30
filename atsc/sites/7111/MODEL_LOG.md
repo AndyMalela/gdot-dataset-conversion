@@ -476,3 +476,22 @@ GDOT's NB_T and SB_T are the outer-lane-inclusive through counts, so the rights 
 
 **Clearances and min greens**, now over 117 windows: changed by ≤ 0.2 s (P6 yellow 3.8 s, P5 red 2.1 s, P6 red 1.8 s).
 `signal.json` was rebuilt.
+
+### 5b. Pedestrians (2026-11-30)
+
+Read with `tools/atspm_timing.py` (the 137 tool), 15-min windows with pedestrian intervals: 3 train days (09-10,
+09-24, 10-07), hours 06–21, 48 windows → `intervals_7111.csv`, `greens_7111.csv`, `tod_7111.csv`.
+
+- **The controller shows four pedestrian overlaps**, although GDOT's approach table lists no pedestrian phase.
+- **OL2 / OL6:** crossings of Collier and of the driveway, timed with Peachtree P2 / P6.
+  - They rest in walk → **ped recall**.
+  - Flashing don't walk 18.9 s / 12.0 s.
+  - Their minimum walk cannot be seen while resting, so the walk measured on OL4 (6.7 s) is used — **ASSUMPTION**,
+    as at 137.
+- **OL4 / OL8:** crossings of Peachtree, timed with P4 / P8.
+  - Served on a push: walk 6.7 s + flashing don't walk 24.8 s / 18.1 s.
+  - Services per hour: OL4 3–27/h from 07 to 21 h (peak 27/h at 12 h); OL8 rare (0–8/h).
+  - Hours 22–05 are not measured → 0 (as at 137).
+- **Resulting minimum greens with a pedestrian:** P2 25.6 s, P6 18.7 s, P4 31.5 s (max green 32.2 s), P8 24.8 s.
+- **Cross-check, kept but not used:** the 15-min windows (0.86 s/px) give min greens ~0.4 s longer and yellows ~0.4 s
+  shorter than the 5-min windows (0.3 s/px). The finer 5-min reads stay in `signal.json`.

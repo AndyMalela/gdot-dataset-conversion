@@ -28,6 +28,43 @@ FREE_NO = {"48"}
 DEFAULT_RINGS = {"1": [[1, 2], [4, 3]], "2": [[5, 6], [7, 8]]}
 
 
+def pedestrians():
+    """walk / ped clearance / service rates from tools/atspm_timing.py reads (intervals_7111.csv: 2026-09-10, 09-24,
+    10-07, hours 06-21, 15-min windows; train days). Ped overlap q = the crossing timed with phase q."""
+    import statistics as st
+    rows = [r for r in csv.DictReader(open(T / "intervals_7111.csv")) if r["row"] == "ped" and r["date"] != "2026-08-31"]
+    dur = defaultdict(list)
+    for r in rows:
+        if r["truncated"] == "0":
+            dur[(int(r["chart"].split("_")[1]), r["interval"])].append(float(r["duration_s"]))
+    clr = {q: round(st.median(dur[(q, "ped_clear")]), 1) for q in (2, 4, 6, 8)}
+    walk_act = round(st.median([d for d in dur[(4, "walk")] if d >= 3]), 1)        # OL4: served on a push
+    ped = {2: (walk_act, clr[2], "recall"), 6: (walk_act, clr[6], "recall"),
+           4: (walk_act, clr[4], "actuated"), 8: (walk_act, clr[8], "actuated")}
+    # services per hour on the actuated crossings: walk starts (pieces < 10 s apart merged) per 15-min window x 4
+    wins = Counter(int(r["window_start"][:2]) for r in csv.DictReader(open(T / "tod_7111.csv")) if r["date"] != "2026-08-31")
+    starts = defaultdict(Counter)
+    by = defaultdict(list)
+    for r in rows:
+        if r["interval"] == "walk":
+            by[(r["date"], r["window_start"], int(r["chart"].split("_")[1]))].append(r)
+    sec = lambda x: int(x[:2]) * 3600 + int(x[3:5]) * 60 + float(x[6:])  # noqa: E731
+    for (d, w, q), rs in by.items():
+        last = None
+        for r in sorted(rs, key=lambda r: r["start"]):
+            if last is None or sec(r["start"]) - last > 10:
+                starts[q][int(w[:2])] += 1
+            last = sec(r["end"])
+    rate = {q: [round(starts[q][h] / wins[h] * 4, 1) if wins[h] else 0.0 for h in range(24)] for q in (4, 8)}
+    note = ("tools/atspm_timing.py reads, 3 train days (09-10, 09-24, 10-07), hours 06-21, 48 windows: OL2 / OL6 (crossings "
+            "of Collier and the driveway, timed with Peachtree P2 / P6) rest in walk -> ped recall; their minimum walk is not "
+            f"observable, so the walk measured on the actuated crossing OL4 ({walk_act} s) is used (ASSUMPTION, as at 137). "
+            f"Ped clearance (FDW) OL2 {clr[2]} s, OL4 {clr[4]} s, OL6 {clr[6]} s, OL8 {clr[8]} s. OL4 / OL8 (crossings of "
+            "Peachtree, with P4 / P8) are served on a push: services per hour measured, hours 22-05 not measured -> 0. "
+            "GDOT's approach table lists no pedestrian phase; the overlaps are what the controller shows")
+    return ped, rate, note
+
+
 def main():
     tp = json.loads((T / "timing_plan_7111.json").read_text())
     tna = json.loads((HERE / "controller_tna.json").read_text())
@@ -64,6 +101,13 @@ def main():
                  for q in (1, 2, 3, 4, 5, 6, 8)}
     phases = {q: {"min_green": mg[q], "min_green_n": tna["min_green_n"][str(q)], "yellow": y[q], "red": r[q],
                   "ped_min": 0.0, "recall": False, "max_green_free": round(max_green[q], 1)} for q in (1, 2, 3, 4, 5, 6, 8)}
+    ped, ped_rate, ped_note = pedestrians()
+    for q, (walk, clr, kind) in ped.items():
+        phases[q]["ped_min"] = round(walk + clr, 1)
+        if kind == "recall":
+            phases[q]["recall"] = True
+        else:
+            phases[q]["ped_actuated"] = True
     phases[7] = {"min_green": 0.0, "min_green_n": 0, "yellow": 0.0, "red": 0.0, "ped_min": 0.0, "recall": False,
                  "max_green_free": 0.0, "note": "does not exist at 7111 (placeholder, never called)"}
 
@@ -94,7 +138,7 @@ def main():
         "signal": "7111", "tls": "7111",
         "rings": DEFAULT_RINGS, "phases": {str(q): v for q, v in sorted(phases.items())}, "plans": plans,
         "schedule_by_date": schedule, "canonical_schedule": {"weekday": [list(x) for x in canonical]},
-        "ped_calls_per_h": {},
+        "ped_calls_per_h": {str(k): v for k, v in ped_rate.items()},
         "notes": {
             "plans": "letters A-G = controller plans 10, 11, 20, 34, 37, 17, 31 (Split Monitor band labels); bands read "
                      "as K/M/N (plan 34) take D, O (plan 10) takes A, L (plan 37) takes E: same controller plan, split "
@@ -104,7 +148,7 @@ def main():
             "lead_unmeasured": unmeasured,
             "clearances_min_greens": "medians over 105 train-day T&A windows (controller_tna.json); the single-window "
                                      "clearance.json (2026-08-31 17:05) is kept for comparison",
-            "pedestrians": "PENDING: not yet read; ped_min 0 and no pushes until measured",
+            "pedestrians": ped_note,
             "offsets": "PENDING: from the neighbour T&A windows (Step 5e)",
             "schedule_skipped_bands": {f"{k[0]}/{k[1]}": v for k, v in unknown.items()},
             "phase7": "placeholder, never called",
