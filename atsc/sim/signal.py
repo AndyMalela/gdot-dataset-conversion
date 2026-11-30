@@ -118,6 +118,7 @@ class SumoSignal:
                           max_green=mx, recall=v["recall"], ped_actuated=v.get("ped_actuated", False))
         rings = {int(r): tuple(tuple(g) for g in gs) for r, gs in self.sig["rings"].items()}
         self.engine = NemaEngine(rings, ph, None, skip_uncalled=skip_uncalled)
+        self.engine.rest_force_label = self.sig.get("termination_label") == "force_at_force_off"
         if mode == "plan":
             self._sched = self._schedule(dt.date.fromisoformat(day))
             self.engine.plan_provider = self._plan_at

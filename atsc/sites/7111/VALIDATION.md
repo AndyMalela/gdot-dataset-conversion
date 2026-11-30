@@ -98,3 +98,48 @@ evidence. Failed attempts stay in the record.
 
 **Run:** `validate.py run` on the validation days (2026-10-13..11-06, usable days), then `validate.py score`. The
 criteria above apply unchanged.
+
+## Results — attempt 1 (run 2026-11-30)
+
+Validation days used: 17 (usable weekdays 10-13..11-06). Files: `validation/attempt1/`. Settings: max recall
+B: P3, P8; passage P1 12, P3 12, P4 12, P5 10, P8 12 s (fit on train days; the grid edge of 12 s was chosen for four
+phases).
+
+- **V1 average split:** 29/35 pairs within 3 s, worst 6.9 s (P1 plan E) → **FAIL** (max > 6 s).
+- **V2 % gap-outs:** 24/35 pairs within 15 points, worst +81 (P8 plan C) → **FAIL**.
+- **V3 % skips:** 30/35 → PASS (reported).
+- **V5 health:** 0 teleports, no day over 100 s → PASS.
+- **Not accepted.**
+
+Largest misses:
+- % gap-outs: P8 in plans A/C/D/G +51/+81/+33/+54; P3 in plans A/E/F/C +42/+36/+37/+19; P1 plan A +31.
+- Avg split: P1 plans E/F +6.9/+6.1 s.
+
+### Diagnosis (train days only)
+
+- **P8 (Collier through-right) in plan C.** The simulated average split is within 1.6 s of the field, but the sim
+  labels ~94 % of terminations gap-outs, against the field's 13 %. So the *duration* matches and the *label* does not.
+- **Field T&A, 105 train-day windows.** P8 always ends together with ring 1's last phase (P3 or P4), in 225 of 225
+  P8 greens: P8 has no partner in its barrier group, so after gapping out it rests in green until the barrier.
+  - Plans B/C: P8 runs to its maximum (force-off point) in 90 %/92 % of cycles. The Split Monitor's force-off share
+    is 91 %/87 %.
+  - The engine labels such a resting phase "gap" (its passage expired), so it reports gap-outs where GDOT reports
+    force-offs.
+- Plans A and G do not line up as cleanly: at-maximum 27 %/46 % against force-offs 60 %/64 %. The cause is not known
+  (possibly force-off points that differ from the split reads); this is reported, not used.
+
+## Attempt 2 — registered 2026-11-30, before its fit and validation run
+
+**One change: the termination label.** A phase that gapped out and rested in green, then ended at its force-off point
+because the other ring ran to its force-off, is labelled **force-off** (as GDOT's Split Monitor does, from the
+evidence above).
+- Implemented as an engine option (`atsc/sim/nema.py` `rest_force_label`), switched on by `signal.json`
+  `"termination_label": "force_at_force_off"`.
+- **The simulation's behaviour (when greens start and end) is unchanged.** Only the label in the statistics changes.
+- Other sites are unchanged (option off).
+- Open question, disclosed: 137 may share GDOT's convention. It is not re-scored now.
+
+**Settings:** refit max recall and passage on the train days by the same rule (the fit compares gap-out shares, so it
+must use the same labels).
+
+**Run:** `validate.py run` + `score` on the same validation days, with the criteria unchanged.

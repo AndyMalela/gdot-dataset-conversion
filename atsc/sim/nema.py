@@ -85,6 +85,10 @@ class NemaEngine:
         self.rings = rings
         self.ph = phases
         self.plan = plan
+        # termination label of a phase that gapped out and rested in green until the barrier: "gap" (default, as
+        # all sites so far) or, with rest_force_label, "force" when it ended at its force-off point because the other
+        # ring ran to its force-off (7111 attempt 2: GDOT's Split Monitor labels these force-offs). Labels only.
+        self.rest_force_label = False
         self.skip_uncalled = skip_uncalled
         self.group = 0
         self.r: dict[int, _Ring] = {}
@@ -268,7 +272,11 @@ class NemaEngine:
         if all(ready(x) for x in (1, 2)) and any(self.r[x].mode == REST for x in (1, 2)) and cross:
             for x in (1, 2):
                 if self.r[x].mode == REST:
-                    self._end_green(x, self.r[x].pending or "gap", barrier=True)
+                    how = self.r[x].pending or "gap"
+                    if (self.rest_force_label and self.plan is not None and how == "gap"
+                            and now >= self.r[x].force_off - 1.0):
+                        how = "force"
+                    self._end_green(x, how, barrier=True)
         if all(self.r[x].mode == WAIT for x in (1, 2)):
             self.group = 1 - self.group
             if self.group == 0:

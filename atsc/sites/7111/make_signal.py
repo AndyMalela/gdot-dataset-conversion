@@ -139,6 +139,7 @@ def main():
         "rings": DEFAULT_RINGS, "phases": {str(q): v for q, v in sorted(phases.items())}, "plans": plans,
         "schedule_by_date": schedule, "canonical_schedule": {"weekday": [list(x) for x in canonical]},
         "ped_calls_per_h": {str(k): v for k, v in ped_rate.items()},
+        "termination_label": "force_at_force_off",
         "notes": {
             "plans": "letters A-G = controller plans 10, 11, 20, 34, 37, 17, 31 (Split Monitor band labels); bands read "
                      "as K/M/N (plan 34) take D, O (plan 10) takes A, L (plan 37) takes E: same controller plan, split "
@@ -152,6 +153,8 @@ def main():
             "offsets": "PENDING: from the neighbour T&A windows (Step 5e)",
             "schedule_skipped_bands": {f"{k[0]}/{k[1]}": v for k, v in unknown.items()},
             "phase7": "placeholder, never called",
+            "termination_label": "attempt 2 (VALIDATION.md): a phase that gapped out and rested in green until the other "
+                                 "ring's force-off is labelled a force-off, as GDOT's Split Monitor does (train-day evidence)",
         },
     }
     if (HERE / "neighbours.json").exists():          # coordinated with the simulated neighbours: absolute offset 0
