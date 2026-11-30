@@ -1,0 +1,164 @@
+{
+ "pooled": {
+  "driveway_through_share": 0.3290377153688653,
+  "driveway_cycles": 99,
+  "driveway_arrivals": 258,
+  "driveway_through": 84.89173056516724,
+  "collier_through_share_upper": 0.1706422018348624,
+  "collier_through_share_lower": 0.12490217411087477,
+  "collier_cycles": 121,
+  "collier_arrivals": 1090,
+  "sb_rtor_per_h": 24.35377162629758,
+  "detection_ratio_collier_left": 1.0832298136645964,
+  "p3_cycles": 117
+ },
+ "ci95_bootstrap_days": {
+  "driveway_through_share": [
+   0.21338991898262039,
+   0.4573984126714366
+  ],
+  "collier_through_share_upper": [
+   0.13789778206364514,
+   0.21180880974695407
+  ],
+  "collier_through_share_lower": [
+   0.091166317534688,
+   0.16737899787726349
+  ],
+  "detection_ratio_collier_left": [
+   1.017283950617284,
+   1.151797603195739
+  ],
+  "sb_rtor_per_h": [
+   17.31208574249048,
+   32.7918158567775
+  ]
+ },
+ "by_time": {
+  "07:00": {
+   "driveway_through_share": 0.010576487893188387,
+   "driveway_cycles": 20,
+   "driveway_arrivals": 36,
+   "driveway_through": 0.3807535641547819,
+   "collier_through_share_upper": 0.29411764705882354,
+   "collier_through_share_lower": 0.000500179705283318,
+   "collier_cycles": 15,
+   "collier_arrivals": 51,
+   "sb_rtor_per_h": 81.25661914460285,
+   "detection_ratio_collier_left": 0.9230769230769231,
+   "p3_cycles": 12
+  },
+  "08:30": {
+   "driveway_through_share": 0.3753612469437653,
+   "driveway_cycles": 12,
+   "driveway_arrivals": 32,
+   "driveway_through": 12.01155990220049,
+   "collier_through_share_upper": 0.15254237288135594,
+   "collier_through_share_lower": 0.11036160954788447,
+   "collier_cycles": 13,
+   "collier_arrivals": 118,
+   "sb_rtor_per_h": 24.011735941320293,
+   "detection_ratio_collier_left": 0.8969072164948454,
+   "p3_cycles": 13
+  },
+  "10:00": {
+   "driveway_through_share": 0.31615733294341275,
+   "driveway_cycles": 12,
+   "driveway_arrivals": 21,
+   "driveway_through": 6.639303991811668,
+   "collier_through_share_upper": 0.31521739130434784,
+   "collier_through_share_lower": 0.2675974960319226,
+   "collier_cycles": 26,
+   "collier_arrivals": 184,
+   "sb_rtor_per_h": 20.941658137154555,
+   "detection_ratio_collier_left": 1.0754716981132075,
+   "p3_cycles": 25
+  },
+  "12:00": {
+   "driveway_through_share": 0.371916858389528,
+   "driveway_cycles": 14,
+   "driveway_arrivals": 50,
+   "driveway_through": 18.5958429194764,
+   "collier_through_share_upper": 0.17857142857142858,
+   "collier_through_share_lower": 0.11245225817419394,
+   "collier_cycles": 14,
+   "collier_arrivals": 112,
+   "sb_rtor_per_h": 29.216977389924637,
+   "detection_ratio_collier_left": 1.2346938775510203,
+   "p3_cycles": 14
+  },
+  "13:30": {
+   "driveway_through_share": 0.4975039184952978,
+   "driveway_cycles": 13,
+   "driveway_arrivals": 58,
+   "driveway_through": 28.855227272727273,
+   "collier_through_share_upper": 0.19047619047619047,
+   "collier_through_share_lower": 0.15426310726310724,
+   "collier_cycles": 14,
+   "collier_arrivals": 105,
+   "sb_rtor_per_h": 15.5,
+   "detection_ratio_collier_left": 1.2857142857142858,
+   "p3_cycles": 14
+  },
+  "15:00": {
+   "driveway_through_share": 0.14507528585984375,
+   "driveway_cycles": 10,
+   "driveway_arrivals": 22,
+   "driveway_through": 3.1916562889165623,
+   "collier_through_share_upper": 0.12021857923497267,
+   "collier_through_share_lower": 0.10995426984872302,
+   "collier_cycles": 13,
+   "collier_arrivals": 183,
+   "sb_rtor_per_h": 7.643835616438358,
+   "detection_ratio_collier_left": 1.1134020618556701,
+   "p3_cycles": 13
+  },
+  "17:00": {
+   "driveway_through_share": 0.10283701724556712,
+   "driveway_cycles": 10,
+   "driveway_arrivals": 23,
+   "driveway_through": 2.365251396648044,
+   "collier_through_share_upper": 0.08780487804878048,
+   "collier_through_share_lower": 0.0792978334923014,
+   "collier_cycles": 13,
+   "collier_arrivals": 205,
+   "sb_rtor_per_h": 6.85810055865922,
+   "detection_ratio_collier_left": 1.0731707317073171,
+   "p3_cycles": 13
+  },
+  "18:30": {
+   "driveway_through_share": 0.5237508207485226,
+   "driveway_cycles": 8,
+   "driveway_arrivals": 16,
+   "driveway_through": 8.380013131976362,
+   "collier_through_share_upper": 0.11363636363636363,
+   "collier_through_share_lower": 0.05540480311983923,
+   "collier_cycles": 13,
+   "collier_arrivals": 132,
+   "sb_rtor_per_h": 32.24162836506895,
+   "detection_ratio_collier_left": 1.0729166666666667,
+   "p3_cycles": 13
+  }
+ },
+ "windows_used": 105,
+ "days": [
+  "2026-08-31",
+  "2026-09-02",
+  "2026-09-04",
+  "2026-09-09",
+  "2026-09-11",
+  "2026-09-15",
+  "2026-09-16",
+  "2026-09-17",
+  "2026-09-21",
+  "2026-09-23",
+  "2026-09-25",
+  "2026-09-29",
+  "2026-10-06",
+  "2026-10-08"
+ ],
+ "dropped": [],
+ "rule": "MODEL_LOG.md Step 3 + amendment 1",
+ "lag_s": 3.0,
+ "start_s": 1.0
+}

@@ -230,3 +230,47 @@ same events within ~1 s on the sparse rows:
 - driveway TR count ch86: 2/2;
 - east exit ch123: 4/4;
 - Collier TR count ch117: 4/4.
+
+### Step 3 — result (2026-11-28 pull, computed 2026-11-30)
+
+**Pull:** 104 of 104 windows downloaded, plus the format test window. One window needed a retry (09-15 13:30
+first returned no charts). None dropped. Output: `turn_split/exit_split.{json,md}`.
+
+| quantity | pooled | 95 % CI (bootstrap over 14 days) |
+|---|---|---|
+| Driveway through share (of the TR lane) | 0.33 | 0.21 – 0.46 |
+| Collier through share, upper (no NB right-on-red deduction) | 0.17 | 0.14 – 0.21 |
+| Collier through share, lower | 0.12 | 0.09 – 0.17 |
+| SB right on red into Collier | 24 veh/h | 17 – 33 |
+| Detection ratio (north exit in P3 ÷ Collier-left arrivals) | 1.08 | 1.02 – 1.15 |
+
+**Sample:**
+- Driveway: 99 cycles with 258 TR-lane arrivals. It is small, so the CI is wide.
+- Collier: 121 cycles, 1,090 arrivals.
+
+**By time of day.** The driveway share swings from 0.01 (07:00, very little driveway traffic) to 0.52. With 10–60
+arrivals per time window, the swing is within sampling noise. As the rule says, one pooled share is used for the
+whole day.
+
+**Detection ratio, applied as registered.** 1.08 is above the 5 % threshold, so the shares are divided by 1.08:
+- driveway through **0.31** (right 0.69);
+- Collier through **0.11–0.16** (right 0.84–0.89).
+
+The ratio is above 1, not below as the caveat expected. Likely causes, not separated:
+- the driveway's right turns on red also reach the north exit during P3;
+- merged markers undercount the dense Collier-left arrival rows.
+
+So the ratio mixes exit-zone detection with these two effects. The correction is small (−0.02 on the driveway
+share), so it is applied as registered. The unadjusted values are kept above.
+
+**In daily terms** (train-day means):
+- Driveway TR ~1,040/day → ~320 through to Collier, ~720 right onto Peachtree NB.
+- Collier TR ~4,600/day → ~500–740 through into the driveway, ~3,900–4,100 right onto Peachtree SB.
+
+**Check against the flow balance.** The east exit (into the driveway) is ~1,800/day. It is fed by SB lefts (~560),
+Collier through (~500–740) and NB rights. That leaves ~500–740 NB rights into the driveway, which is plausible. It
+also falls inside the daily-balance ranges of Step 1e.
+
+**Use in the demand.** WB_TR and EB_TR are split by these pooled shares in every 5-min bin. This is an estimate,
+disclosed as such. The uncertainty (CI above) goes into the disclosure, and into a sensitivity run if the validation
+is close.
