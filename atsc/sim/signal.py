@@ -164,8 +164,9 @@ class SumoSignal:
         off = now
         if "offset_s" in p:                  # absolute offset (s after midnight, mod cycle): coordinated with neighbours
             off = p["offset_s"] + math.floor((now - p["offset_s"]) / p["cycle"]) * p["cycle"]
+        rings = ({int(r): tuple(tuple(g) for g in gs) for r, gs in p["rings"].items()} if "rings" in p else None)
         return Plan(name, p["cycle"], {int(k): v for k, v in p["splits"].items()}, tuple(p["coordinated"]), offset=off,
-                    floating=tuple(p.get("floating_force_off", ())))
+                    floating=tuple(p.get("floating_force_off", ())), rings=rings)
 
     def _own_plan_at(self, now):
         cur = [p for t0, p in self._own if t0 <= now][-1:] or [self._own[0][1]]

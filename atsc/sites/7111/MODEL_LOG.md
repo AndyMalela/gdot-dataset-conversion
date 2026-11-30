@@ -363,3 +363,76 @@ The user chose the **middle option**:
   - `sim.json`: driver model, saturation flow.
   - Pass criteria written into `VALIDATION.md` before the first validation run.
   - Fits on train days, then validation on validation days.
+
+### 5b. Controller — progress (2026-11-30)
+
+**Settings from the 105 train-day T&A windows** (`controller_from_tna.py` → `controller_tna.json`). Each value is the
+median over 144–220 episodes per phase.
+
+| Phase | Min green (darker green shade) | Yellow | Red |
+|---|---|---|---|
+| P1 | 3.8 s | 2.9 s | 2.9 s |
+| P2 | 15.8 s | 4.1 s | 1.8 s |
+| P3 | 3.8 s | 3.5 s | 2.9 s |
+| P4 | 7.6 s | 3.5 s | 2.3 s |
+| P5 | 3.8 s | 4.1 s | 1.9 s |
+| P6 | 15.8 s | 4.0 s | 1.9 s |
+| P8 | 5.9 s | 3.5 s | 2.3 s |
+
+- Resolution is ~0.3 s per pixel.
+- The older single-window `clearance.json` (2026-08-31 17:05) mostly agrees within 0.2 s. The exception is P2's
+  yellow: 3.4 s there against 4.1 s here. Y + R is 5.5 s against 5.9 s.
+
+**Lead/lag, by controller plan number:**
+- Plans 10, 11, 20 (A, B, C): NB left P1 leads P2; driveway P4 leads Collier left P3; SB left P5 leads P6.
+- Plan 31 (G, PM peak): P2 leads and the NB left lags (13 of 18 pairs); P4 leads P3 and P5 leads P6.
+- Plans 34, 37, 17 (D, E, F; evening/night): not yet measured. 12 night windows are being pulled
+  (`debug/pull_tna_7111_night.sh`).
+- Engine change: a plan may now carry its own ring order (`atsc/sim/nema.py` `Plan.rings`, applied at the cycle
+  start). Without it, behaviour is unchanged. Engine tests: 22 passed. A 137 attempt-8 regression run is under way.
+
+**Plans:** chosen by the controller's own plan number (Split Monitor band label) — 10 = A, 11 = B, 20 = C, 34 = D,
+37 = E, 17 = F, 31 = G.
+- Bands whose split read failed take the verified plan with the same number. "O" (plan 10) = A: on the 2026-09-09
+  chart the programmed P6 line is at 65 s, and the reader had taken the force-off dots at 80 s. "K", "M", "N"
+  (plan 34) = D. "L" (plan 37) = E.
+- Plans H and I occur only on Labor Day (excluded).
+- Canonical weekday schedule: F 00:01, A 06:16, B 08:15, C 10:16, G 14:46, D 19:31, E 21:47.
+
+**Still pending:**
+- **Pedestrians.** GDOT's approach table lists no ped phase, but there are push buttons and crosswalks on all legs.
+  To read from T&A with pedestrian intervals.
+- Offsets to the neighbours.
+- Phase 7 is an empty placeholder (the engine needs two phases per barrier group).
+
+### 5c. Detectors (`detectors.json` → `network/detectors.add.xml`)
+
+- **Control inputs.** GDOT's 7 stop-bar presence zones:
+  - P1 ch1, P3 ch9/ch10, P4 ch11/ch12, P5 ch19, P8 ch31.
+  - Plus the Peachtree through stop-line count zones as presence zones: P2 ch69-71, P6 ch101/102.
+  - **DEVIATION, as at 137:** the field has no presence on the coordinated P2/P6. GDOT's plan does not use them
+    (they never gap out). The other controllers read them.
+- **Zone length 12 m** (40 ft) — **ASSUMPTION**: not published.
+- **Not modelled as inputs:**
+  - count-only zones (they feed the counts);
+  - exit zones (used in Step 3);
+  - advance radars (counts broken).
+
+### 5d. Demand — rule for the Peachtree right turns (written 2026-11-30, before computing)
+
+GDOT's NB_T and SB_T are the outer-lane-inclusive through counts, so the rights are inside them. Rule:
+1. **NB right share by hour of day h** = Σ (east exit EXIT_EB_T − SB_L − Collier through) ÷ Σ NB_T.
+   - Collier through = EB_TR × 0.135, the midpoint of the Step 3 range 0.11–0.16.
+2. **SB right share by hour** = Σ (west exit EXIT_WB_T − NB_L − driveway through) ÷ Σ SB_T.
+   - Driveway through = WB_TR × 0.31 (Step 3).
+3. Sums run over the usable train days' complete 5-min bins of that hour. If an hour's NB_T or SB_T is below 50
+   vehicles per day, or its share comes out below 0, that hour takes the all-day pooled share. Every replaced hour
+   is listed.
+4. **Applying it.** Each 5-min bin's NB_T is split into NB_R = share × NB_T and the rest as through. The same is
+   done for SB, and for EB_TR (0.135) and WB_TR (0.31).
+   - Integers are kept by cumulative rounding over the day: the day's running total of rights is rounded, so the
+     totals keep the share exactly. Nothing is added or removed.
+5. **Output:** `intersections/7111/counts/tmc_7111_5min_split.csv`, columns EB_L EB_T EB_R WB_L WB_T WB_R NB_L NB_T
+   NB_R SB_L SB_T SB_R. Every column is a GDOT count or a disclosed split of one.
+6. **Uncertainty:** bootstrap over days for the shares. Sensitivity runs at the Step 3 range ends, if validation is
+   close.

@@ -44,10 +44,10 @@ def episodes(disp):
     eps, i = [], 0
     while i < len(disp):
         a, b, s = disp[i]
-        if s == "G":
+        if s in ("G", "g"):
             gs = a
             j = i
-            while j < len(disp) and disp[j][2] == "G":
+            while j < len(disp) and disp[j][2] in ("G", "g"):
                 j += 1
             k = j
             while k < len(disp) and disp[k][2] in ("Y", "R"):

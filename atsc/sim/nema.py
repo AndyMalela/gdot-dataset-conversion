@@ -44,6 +44,7 @@ class Plan:
     coordinated: tuple[int, ...] = (2, 6)
     offset: float = 0.0
     floating: tuple[int, ...] = ()  # phases with a floating force-off: green capped at split - yellow - red
+    rings: dict | None = None       # this plan's service order (lead/lag), if it differs from the site's default
 
 
 @dataclass
@@ -208,6 +209,13 @@ class NemaEngine:
             s.mode, s.pending = REST, how                   # gapped out: rest in green until the other ring is ready
 
     # ------------------------------------------------------------------ main
+    def _apply_plan_rings(self):
+        """a plan may carry its own lead/lag order (7111: plan G lags the NB left); applied at the cycle start.
+        Plans without one use the site's default order given at construction (unchanged behaviour)."""
+        if not hasattr(self, "_default_rings"):
+            self._default_rings = self.rings
+        self.rings = (self.plan.rings if self.plan is not None and self.plan.rings else self._default_rings)
+
     def set_plan(self, plan: Plan | None):
         """takes effect for phases starting from now on (call it at a barrier / cycle boundary)."""
         self.plan = plan
@@ -222,6 +230,7 @@ class NemaEngine:
             self.cycle_starts.append(now)
             if self.plan_provider:
                 self.plan = self.plan_provider(now)
+                self._apply_plan_rings()
             self._start_group()
             return self.display()
 
@@ -266,6 +275,7 @@ class NemaEngine:
                 self.cycle_starts.append(now)
                 if self.plan_provider:                      # time-of-day plan change at the cycle start
                     self.plan = self.plan_provider(now)
+                    self._apply_plan_rings()
             self._start_group()
         return self.display()
 

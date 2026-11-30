@@ -2,7 +2,8 @@
 as fetched by tools/lanecheck/tna_fetch.py. Step 3 of MODEL_LOG.md.
 
 read(path) -> {"phase_display": [(t0, t1, state)], "rows": [[t_on, ...] per detector row, top to bottom]}
-  state: "G" green (incl. the darker 'min green' shade), "Y" yellow, "R" red clearance (dark red), "r" red.
+  state: "g" green, minimum-green interval (darker shade), "G" green after it, "Y" yellow, "R" red clearance
+  (dark red), "r" red.
   t in seconds from the window start (0..300).
 Detector events: each vehicle is drawn as a dark triangle (detector on) followed by a grey square (off). Marker
 pixels = low-saturation pixels (backgrounds are saturated red/green/yellow); runs of marker columns are bridged over
@@ -32,6 +33,8 @@ def _frame(a):
 
 def _state(px):
     r, g, b = px
+    if 30 < r < 120 and 140 < g < 200:          # darker green shade (minimum green interval)
+        return "g"
     if g > 150 and r < 150:
         return "G"
     if r > 200 and g > 200 and b < 120:
@@ -40,8 +43,6 @@ def _state(px):
         return "R"
     if r > 190 and 90 < g < 160:
         return "r"
-    if 30 < r < 120 and 140 < g < 200:          # darker green shade (min green)
-        return "G"
     return None
 
 
@@ -71,8 +72,9 @@ def read(path, minutes=5):
             out["phase_display"].append((t(seg_a), t(i), seg_s))
             seg_s, seg_a = s, i
     out["phase_display"].append((t(seg_a), win, seg_s))
+    same = lambda a, b: (a == b) or {a, b} == {"g", "G"}  # noqa: E731  (dark/bright green blend stays green)
     for i in range(1, len(states)):                   # colour edges blend into grey: not markers
-        if states[i] != states[i - 1]:
+        if not same(states[i], states[i - 1]):
             grid[x0 + 1 + i - 2:x0 + 1 + i + 3] = True
     # detector rows
     for ya, yb in zip(lines[1:-1], lines[2:]):
