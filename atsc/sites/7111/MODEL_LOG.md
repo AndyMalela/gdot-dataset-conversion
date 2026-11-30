@@ -436,3 +436,32 @@ GDOT's NB_T and SB_T are the outer-lane-inclusive through counts, so the rights 
    NB_R SB_L SB_T SB_R. Every column is a GDOT count or a disclosed split of one.
 6. **Uncertainty:** bootstrap over days for the shares. Sensitivity runs at the Step 3 range ends, if validation is
    close.
+
+### 5d. Demand — result (2026-11-30)
+
+`make_counts.py` → `intersections/7111/counts/tmc_7111_5min_split.csv` and `right_shares.json`. Train days: 26.
+
+**Pooled right shares of the outer-lane through counts** (95 % CI, bootstrap over days):
+- NB: 0.052 (0.050–0.054).
+- SB: 0.087 (0.079–0.095).
+
+**By hour:**
+- NB: 0.19 at 06 h, 0.16 at 12 h (lunch, Chick-fil-A), ~0.00–0.03 in 15–19 h.
+- SB: 0.10–0.16 from night to midday, 0.025–0.03 in 16–18 h.
+- The low PM shares may partly be exit-zone undercounting in heavy traffic, which is not separable. Reported as
+  measured.
+
+**Replaced hours** (by the rule):
+- Negative shares: NB 00–03, NB 16, NB 22–23, SB 05.
+- Too few vehicles: NB 04.
+- These take the pooled share. Side effect: NB 16 h gets 0.052 between 0.007 (15 h) and 0.003 (17 h). This follows
+  the rule as written, and it is noted here.
+
+**Movements and sim settings:**
+- `movements.json`: 12 movements, routes entering at the corridor ends, Collier and the driveway.
+- `sim.json`: initial, nothing fitted.
+
+**Smoke run** (2026-09-16 07–10 h, GDOT plans, neighbours still unsignalised):
+- 7,726 vehicles, 0 teleports, nothing left unfinished, plan change A → B at 08:15.
+- 7 emergency-braking warnings, mostly driveway right turns merging onto Peachtree NB at 10 mph.
+- Mean delay 28 s (not a result: neighbours, offsets and fits are missing).

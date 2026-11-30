@@ -1,0 +1,151 @@
+{
+ "source": "count column -> SUMO edges of atsc/sites/7111/network/7111.net.xml; phases from intersections/7111/timing/phase_map.json; lanes from the user's imagery check (MODEL_LOG Steps 1b-1d)",
+ "counts_file": "tmc_7111_5min_split.csv",
+ "counts_note": "GDOT's turning-movement counts (count-only Matrix zones in every non-right lane, 5-min). Shared lanes split by make_counts.py (MODEL_LOG Step 5d): EB_TR -> EB_T 0.135 / EB_R, WB_TR -> WB_T 0.31 / WB_R (Step 3, exit zones x phase), NB_T and SB_T (outer lane also carries rights) -> right share by hour from the exit counts (right_shares.json). Estimates, disclosed; nothing scaled.",
+ "movements": {
+  "EB_L": {
+   "leg": "EB",
+   "move": "L",
+   "from": "C_in",
+   "to": "P11_nb",
+   "phases": [
+    3
+   ],
+   "lanes": 2,
+   "counted_at": "stopbar"
+  },
+  "EB_T": {
+   "leg": "EB",
+   "move": "T",
+   "from": "C_in",
+   "to": "D_out",
+   "phases": [
+    8
+   ],
+   "lanes": 1,
+   "counted_at": "stopbar"
+  },
+  "EB_R": {
+   "leg": "EB",
+   "move": "R",
+   "from": "C_in",
+   "to": "P11_sb",
+   "phases": [
+    8
+   ],
+   "lanes": 1,
+   "counted_at": "stopbar"
+  },
+  "WB_L": {
+   "leg": "WB",
+   "move": "L",
+   "from": "D_in",
+   "to": "P11_sb",
+   "phases": [
+    4
+   ],
+   "lanes": 1,
+   "counted_at": "stopbar"
+  },
+  "WB_T": {
+   "leg": "WB",
+   "move": "T",
+   "from": "D_in",
+   "to": "C_out",
+   "phases": [
+    4
+   ],
+   "lanes": 1,
+   "counted_at": "stopbar"
+  },
+  "WB_R": {
+   "leg": "WB",
+   "move": "R",
+   "from": "D_in",
+   "to": "P11_nb",
+   "phases": [
+    4
+   ],
+   "lanes": 1,
+   "counted_at": "stopbar"
+  },
+  "NB_L": {
+   "leg": "NB",
+   "move": "L",
+   "from": "P12_nb",
+   "to": "C_out",
+   "phases": [
+    1,
+    6
+   ],
+   "lanes": 1,
+   "counted_at": "stopbar"
+  },
+  "NB_T": {
+   "leg": "NB",
+   "move": "T",
+   "from": "P12_nb",
+   "to": "P11_nb",
+   "phases": [
+    6
+   ],
+   "lanes": 2,
+   "counted_at": "stopbar"
+  },
+  "NB_R": {
+   "leg": "NB",
+   "move": "R",
+   "from": "P12_nb",
+   "to": "D_out",
+   "phases": [
+    6
+   ],
+   "lanes": 1,
+   "counted_at": "stopbar"
+  },
+  "SB_L": {
+   "leg": "SB",
+   "move": "L",
+   "from": "P10_sb",
+   "to": "D_out",
+   "phases": [
+    5,
+    2
+   ],
+   "lanes": 1,
+   "counted_at": "stopbar"
+  },
+  "SB_T": {
+   "leg": "SB",
+   "move": "T",
+   "from": "P10_sb",
+   "to": "P11_sb",
+   "phases": [
+    2
+   ],
+   "lanes": 3,
+   "counted_at": "stopbar"
+  },
+  "SB_R": {
+   "leg": "SB",
+   "move": "R",
+   "from": "P10_sb",
+   "to": "C_out",
+   "phases": [
+    2
+   ],
+   "lanes": 1,
+   "counted_at": "stopbar"
+  }
+ },
+ "entry_edges": {
+  "NB": "PS_in",
+  "SB": "PN_in",
+  "EB": "C_up",
+  "WB": "D_in"
+ },
+ "notes": {
+  "phases": "first = protected phase; NB/SB lefts also run permissive in the opposing through phase; the driveway left (WB_L) is permissive only (flashing yellow arrow in P4)",
+  "neighbours": "7110 / 7112 are Peachtree-only signals (MODEL_LOG Step 4): every vehicle enters at the corridor ends or on Collier / the driveway; no demand of their own"
+ }
+}
