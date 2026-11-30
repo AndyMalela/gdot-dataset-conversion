@@ -143,3 +143,25 @@ evidence above).
 must use the same labels).
 
 **Run:** `validate.py run` + `score` on the same validation days, with the criteria unchanged.
+
+## Results — attempt 2 (run 2026-11-30)
+
+The fit gave the same settings as attempt 1: max recall B: P3, P8; passage 12/12/12/10/12 s. Files:
+`validation/attempt2/`.
+
+- **V1:** 29/35 within 3 s, worst 6.9 s (P1 plan E) → **FAIL**.
+- **V2:** 26/35 within 15 points (attempt 1: 24), worst 37 → **FAIL**.
+- **V3:** 30/35 → PASS (reported).
+- **V5:** PASS.
+- **Not accepted.**
+
+**What the label change fixed:** P8 in plans A, C, D (+51/+81/+33 → +8/+10/0).
+
+**Still off:**
+- % gap-outs: P3 plans A/E/F +37/+36/+37; P1 plan A +31, plan D −29, plan G −19; P8 plan G +32; P5 plan D −16.
+- Avg split: P1 plans E/F +6.9/+6.1 s.
+- Most misses are in the morning plan A, the night plans E/F (low demand) and plan G.
+- The effective passage sits at the grid's 12 s edge for four phases. That one value cannot fit both busy and quiet
+  plans: night greens run long while daytime phases still gap out too often.
+
+Next (train days only, before registering attempt 3): diagnose by plan — field T&A vs sim for P1/P3 in plans A, E, F.
