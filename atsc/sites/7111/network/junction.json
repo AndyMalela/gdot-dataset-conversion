@@ -1,0 +1,68 @@
+{
+ "signal_id": "7111",
+ "name": "SR 9 Peachtree Rd @ Collier Rd",
+ "node": "J7111",
+ "tls": [
+  "7111"
+ ],
+ "net_file": "7111.net.xml",
+ "approaches": [
+  {
+   "edge": "P12_nb",
+   "label": "NB",
+   "heading_deg": 11,
+   "lanes": 3,
+   "length_m": 195.9
+  },
+  {
+   "edge": "P10_sb",
+   "label": "SB",
+   "heading_deg": 187,
+   "lanes": 4,
+   "length_m": 170.9
+  },
+  {
+   "edge": "C_in",
+   "label": "EB",
+   "heading_deg": 121,
+   "lanes": 3,
+   "length_m": 92.0
+  },
+  {
+   "edge": "D_in",
+   "label": "WB",
+   "heading_deg": 277,
+   "lanes": 2,
+   "length_m": 47.0
+  }
+ ],
+ "neighbour_tls": {
+  "7110": {
+   "node": "J7110",
+   "nb_in": "P11_nb",
+   "sb_in": "PN_in"
+  },
+  "7112": {
+   "node": "J7112",
+   "nb_in": "PS_in",
+   "sb_in": "P11_sb"
+  }
+ },
+ "lengths_m": {
+  "C_in": 92.0,
+  "C_out": 450.8,
+  "C_up": 350.1,
+  "D_in": 47.0,
+  "D_out": 47.2,
+  "P10_sb": 170.9,
+  "P11_nb": 168.8,
+  "P11_sb": 198.9,
+  "P12_nb": 195.9,
+  "PN_in": 193.3,
+  "PN_out": 193.0,
+  "PS_in": 135.1,
+  "PS_out": 135.3
+ },
+ "collier_widening_from_stop_line_m": 92.0,
+ "source": "atsc/sites/7111/network/build_net.py (plain XML; OSM centre lines; lanes from MODEL_LOG Steps 1b-1d)"
+}

@@ -1,0 +1,87 @@
+{
+ "signal_id": "7111",
+ "source": "GDOT ATSPM configuration, approach table (intersections/7111/config/approaches.csv: protected / permissive phase per approach), 2026-11-22; driveway left permissive = flashing yellow arrow seen in Street View 2025 (user check 2026-11-27, MODEL_LOG Step 1b)",
+ "note": "GDOT labels: EB = Collier Rd (west leg, traffic heading east), WB = Chick-fil-A driveway (east leg). Collier EB left protected only (P3, two lanes, red-arrow heads, no flashing-yellow sign). Rights follow their through phase; right turn on red allowed everywhere (no signs). The portal also draws an 'Overlap 4' that is not in the approach table: not modelled.",
+ "phases": [
+  {
+   "phase": 1,
+   "approach": "NB",
+   "move": "L",
+   "type": "protected",
+   "desc": "SR 9 Peachtree Rd NB LT",
+   "source": "config"
+  },
+  {
+   "phase": 6,
+   "approach": "NB",
+   "move": "L",
+   "type": "permissive",
+   "desc": "SR 9 Peachtree Rd NB LT (perm. phase 6)",
+   "source": "config"
+  },
+  {
+   "phase": 2,
+   "approach": "SB",
+   "move": "T",
+   "type": "protected",
+   "desc": "SR 9 Peachtree Rd SB",
+   "source": "config"
+  },
+  {
+   "phase": 3,
+   "approach": "EB",
+   "move": "L",
+   "type": "protected",
+   "desc": "Collier Rd EB LT",
+   "source": "config"
+  },
+  {
+   "phase": 4,
+   "approach": "WB",
+   "move": "T",
+   "type": "protected",
+   "desc": "Collier Rd WB (driveway)",
+   "source": "config"
+  },
+  {
+   "phase": 4,
+   "approach": "WB",
+   "move": "L",
+   "type": "permissive",
+   "desc": "Collier Rd WB (driveway) left, flashing yellow arrow",
+   "source": "config"
+  },
+  {
+   "phase": 5,
+   "approach": "SB",
+   "move": "L",
+   "type": "protected",
+   "desc": "SR 9 Peachtree Rd SB LT",
+   "source": "config"
+  },
+  {
+   "phase": 2,
+   "approach": "SB",
+   "move": "L",
+   "type": "permissive",
+   "desc": "SR 9 Peachtree Rd SB LT (perm. phase 2)",
+   "source": "config"
+  },
+  {
+   "phase": 6,
+   "approach": "NB",
+   "move": "T",
+   "type": "protected",
+   "desc": "SR 9 Peachtree Rd NB",
+   "source": "config"
+  },
+  {
+   "phase": 8,
+   "approach": "EB",
+   "move": "T",
+   "type": "protected",
+   "desc": "Collier Rd EB",
+   "source": "config"
+  }
+ ]
+}

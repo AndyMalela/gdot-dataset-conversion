@@ -1,0 +1,138 @@
+{
+ "signal_id": "7111",
+ "name": "SR 9 @ Collier Road",
+ "lat": 33.80671,
+ "lon": -84.39388,
+ "node": "69197393",
+ "node_type": "traffic_light",
+ "dist_m": 1.9,
+ "tls": [
+  "69197393"
+ ],
+ "approaches": [
+  {
+   "edge": "1314782087#3",
+   "osm_way": "1314782087",
+   "name": "Peachtree Road Northeast",
+   "label": "NB",
+   "heading_deg": 3,
+   "lanes": 3,
+   "lanes_tag": "6",
+   "turn_lanes_tag": "left|none|none",
+   "lane_moves": [
+    "T",
+    "T",
+    "L"
+   ],
+   "movements": {
+    "T": [
+     "1314782086#0"
+    ],
+    "L": [
+     "1442126778#0"
+    ]
+   },
+   "length_m": 0,
+   "upstream_m": 171
+  },
+  {
+   "edge": "-1442126778#3",
+   "osm_way": "1442126778",
+   "name": "Collier Road Northwest",
+   "label": "EB",
+   "heading_deg": 120,
+   "lanes": 3,
+   "lanes_tag": "4",
+   "turn_lanes_tag": "left|left|through;right",
+   "lane_moves": [
+    "TR",
+    "L",
+    "L"
+   ],
+   "movements": {
+    "R": [
+     "-1314782087#4"
+    ],
+    "T": [
+     "-562438333#1"
+    ],
+    "L": [
+     "1314782086#0"
+    ]
+   },
+   "length_m": 86,
+   "upstream_m": 355
+  },
+  {
+   "edge": "-1314782086#2",
+   "osm_way": "1314782086",
+   "name": "Peachtree Road Northeast",
+   "label": "SB",
+   "heading_deg": 186,
+   "lanes": 4,
+   "lanes_tag": "6",
+   "turn_lanes_tag": "left|none|none|none",
+   "lane_moves": [
+    "T",
+    "T",
+    "T",
+    "L"
+   ],
+   "movements": {
+    "T": [
+     "-1314782087#4"
+    ],
+    "L": [
+     "-562438333#1"
+    ]
+   },
+   "length_m": 45,
+   "upstream_m": 152
+  },
+  {
+   "edge": "562438333#0",
+   "osm_way": "562438333",
+   "name": "",
+   "label": "WB",
+   "heading_deg": 275,
+   "lanes": 1,
+   "lanes_tag": null,
+   "turn_lanes_tag": null,
+   "lane_moves": [
+    "LTR"
+   ],
+   "movements": {
+    "R": [
+     "1314782086#0"
+    ],
+    "T": [
+     "1442126778#0"
+    ],
+    "L": [
+     "-1314782087#4"
+    ]
+   },
+   "length_m": 8,
+   "upstream_m": 8
+  }
+ ],
+ "flags": [
+  "OSM has no traffic_signals tag at this intersection; junction 69197393 was made signalised by the script",
+  "WB approach (562438333#0): OSM way 562438333 has no lanes tag; 1 lane(s) is a netconvert default",
+  "WB approach has only 8 m of road before the network edge or the next signal (little queue space)",
+  "GDOT counts an approach missing from OSM roads; service road(s) 562438333, 562438343 touching the junction (driveways in OSM) were included as legs"
+ ],
+ "smoke_test": {
+  "flows": 10,
+  "returncode": 0,
+  "loaded": 200,
+  "inserted": 200,
+  "running": 0,
+  "waiting": 0,
+  "teleports": 0,
+  "jams": 0,
+  "collisions": 0,
+  "warnings": 0,
+  "errors": []
+ }
+}

@@ -274,3 +274,92 @@ also falls inside the daily-balance ranges of Step 1e.
 **Use in the demand.** WB_TR and EB_TR are split by these pooled shares in every 5-min bin. This is an estimate,
 disclosed as such. The uncertainty (CI above) goes into the disclosure, and into a sensitivity run if the validation
 is close.
+
+## Step 4 — model scope (agreed with the user 2026-11-30)
+
+The user chose the **middle option**:
+- **7111 is modelled fully:** all four approaches, lanes from the imagery check, every movement, GDOT's detectors and
+  controller.
+- **7110 (Brighton, ~190 m north) and 7112 (Palisades, ~210 m south)** are each a simple signal on Peachtree only.
+  - They hold and release the Peachtree through traffic with GDOT's real timing for that day, read from their
+    plans and Split Monitor.
+  - Their side streets and turns are not modelled.
+  - Purpose: keep the platoon arrivals that GDOT's coordination at 7111 is built for, so GDOT's plan is not
+    disadvantaged by random arrivals.
+- **Demand** comes from 7111's own counts only.
+- **The RL controls 7111 only** (single agent, 7111's own detectors, the same inputs as at 137). The neighbours keep
+  GDOT's timing whatever the RL does.
+- **Reward** = 7111 delay, as at 137. Corridor-wide delay is reported as an extra result, written into the test
+  plan before testing.
+
+**Deviations to disclose** (list grows as the model is built):
+1. **Neighbours reduced to Peachtree-only signals.** Their side-street entries and exits, and their Peachtree turns,
+   are left out. Traffic entering Peachtree from Brighton and Palisades is already inside 7111's counts (it arrives
+   as 7111 NB/SB traffic). What is lost: the extra platoon structure from the neighbours' side-street phases, and
+   any queue interaction with their turning traffic.
+2. **Two-way left-turn lane = inbound left lane** over each modelled block (Step 1d).
+3. **Mid-block driveway turns** (two-way left-turn lane, hospital entrances) are not modelled.
+4. **Through/right split** of the driveway and Collier shared lanes is estimated (Step 3). The Peachtree rights are
+   inferred from the exit counts (method to be written before use).
+5. **No buses, no U-turns.** Right turn on red is allowed everywhere (no signs).
+
+## Step 5 — building the model (started 2026-11-30)
+
+### 5a. Network (`network/build_net.py` → `network/7111.net.xml`, `junction.json`)
+
+- **Plain SUMO XML, not the OSM import.** Only the road centre lines are taken from OSM. The lanes come from the
+  user's imagery check and GDOT's detector configuration. OSM splits the two-way left-turn lane into alternating
+  pieces, so its lane tags cannot be used.
+- **Peachtree:** from 135 m south of 7112 to 193 m north of 7110.
+  - Blocks: 7112 → 7111 196 m (NB edge), 7110 → 7111 171 m (SB edge); lengths are lane lengths between the
+    junction areas.
+  - Lanes: NB 2 through + the inbound left lane over the whole south block; SB 3 through + the inbound left lane
+    over the whole north block; 2 NB lanes north of 7111; 3 SB lanes south of 7111.
+  - Rights from the outer through lane.
+- **Collier:** 1 lane each way for 470 m. The inbound side widens to 3 lanes (through-right + 2 lefts) for the last
+  92 m: 86 m full width + half the 12 m taper. This is measured from the stop line, and the build script corrects for
+  netconvert's trimming at the junction.
+- **Driveway:** 47 m (the OSM service road to the end of the straight part), 2 lanes in (through-right, left) and
+  1 out.
+- **7110 and 7112:** through-only junctions with their own traffic lights (Step 4 scope).
+- **Speeds:**
+  - Peachtree 35 mph (GDOT configuration).
+  - Collier 30 mph — **ASSUMPTION**, Georgia urban default (an outside constant, flagged).
+  - Driveway 10 mph — **ASSUMPTION**.
+- No U-turns.
+- **Checks:**
+  - netconvert gives 0 warnings.
+  - Signal links mapped to phases with `tools/build_sim.py` `link_phases` and the new
+    `intersections/7111/timing/phase_map.json` (from GDOT's approach table):
+    - SB: right/through P2; left protected P5, permissive P2.
+    - Driveway: through-right P4; left permissive P4.
+    - NB: right/through P6; left protected P1, permissive P6.
+    - Collier: right/through P8; double left P3.
+  - Right turn on red is allowed on every right-turn link.
+
+### Remaining build steps (plan)
+
+- **5b. Controller (`signal.json`).**
+  - Plans A–O come from the Split Monitor reads. Plans N and O have barrier mismatches ("unverified") and must be
+    re-read before use; plans K and M lack P4/P8 and must be checked.
+  - Clearances: `clearance.json`.
+  - Min greens: from the darker green shade in the 105 train-day T&A windows (Step 3 pull).
+  - Pedestrians: crosswalks on all legs; walk/flash times and push rates still to be read (PedDelay report or T&A
+    with pedestrian intervals).
+- **5c. Detectors (`detectors.json`).**
+  - From GDOT's configuration: stop-bar presence zones (control), count zones, exit zones, advance zones (broken
+    counts, not used).
+  - Zone positions and lengths are not published → assumptions as at 137, to be listed.
+- **5d. Demand (`movements.json`).** 7111's counts.
+  - Driveway and Collier through-right split from Step 3.
+  - Peachtree NB/SB rights are inside the outer-lane through counts. Rule to infer them from the exit counts: to be
+    written before use.
+- **5e. Neighbour signals.**
+  - 7110 and 7112: Peachtree phases 2/6 with GDOT's plans. Side-phase time comes from their Split Monitor average
+    splits.
+  - Offsets to 7111 come from T&A windows taken at the same times (pull started 2026-11-30,
+    `debug/pull_tna_neighbours_train.sh`, train days only).
+- **5f. Calibration and validation.**
+  - `sim.json`: driver model, saturation flow.
+  - Pass criteria written into `VALIDATION.md` before the first validation run.
+  - Fits on train days, then validation on validation days.
