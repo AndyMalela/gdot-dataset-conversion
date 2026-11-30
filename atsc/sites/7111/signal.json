@@ -26,7 +26,7 @@
  "phases": {
   "1": {
    "min_green": 3.8,
-   "min_green_n": 172,
+   "min_green_n": 181,
    "yellow": 2.9,
    "red": 2.9,
    "ped_min": 0.0,
@@ -35,7 +35,7 @@
   },
   "2": {
    "min_green": 15.8,
-   "min_green_n": 182,
+   "min_green_n": 194,
    "yellow": 4.1,
    "red": 1.8,
    "ped_min": 0.0,
@@ -44,7 +44,7 @@
   },
   "3": {
    "min_green": 3.8,
-   "min_green_n": 220,
+   "min_green_n": 239,
    "yellow": 3.5,
    "red": 2.9,
    "ped_min": 0.0,
@@ -53,7 +53,7 @@
   },
   "4": {
    "min_green": 7.6,
-   "min_green_n": 185,
+   "min_green_n": 199,
    "yellow": 3.5,
    "red": 2.3,
    "ped_min": 0.0,
@@ -62,21 +62,21 @@
   },
   "5": {
    "min_green": 3.8,
-   "min_green_n": 152,
+   "min_green_n": 160,
    "yellow": 4.1,
-   "red": 1.9,
+   "red": 2.1,
    "ped_min": 0.0,
    "recall": false,
-   "max_green_free": 14.0
+   "max_green_free": 13.8
   },
   "6": {
    "min_green": 15.8,
-   "min_green_n": 144,
-   "yellow": 4.0,
-   "red": 1.9,
+   "min_green_n": 156,
+   "yellow": 3.8,
+   "red": 1.8,
    "ped_min": 0.0,
    "recall": false,
-   "max_green_free": 61.1
+   "max_green_free": 61.4
   },
   "7": {
    "min_green": 0.0,
@@ -90,7 +90,7 @@
   },
   "8": {
    "min_green": 5.9,
-   "min_green_n": 162,
+   "min_green_n": 181,
    "yellow": 3.5,
    "red": 2.3,
    "ped_min": 0.0,
@@ -422,6 +422,33 @@
      "force": 0.55,
      "fixed": 0.0
     }
+   },
+   "rings": {
+    "1": [
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "2": [
+     [
+      5,
+      6
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "lead_evidence": {
+    "1/2": "2 first in 5 of 7",
+    "3/4": "4 first in 8 of 8",
+    "5/6": "5 first in 5 of 5"
    }
   },
   "E": {
@@ -483,6 +510,33 @@
      "force": 0.04,
      "fixed": 0.0
     }
+   },
+   "rings": {
+    "1": [
+     [
+      1,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "2": [
+     [
+      5,
+      6
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "lead_evidence": {
+    "1/2": "1 first in 2 of 2",
+    "3/4": "4 first in 4 of 4",
+    "5/6": "5 first in 2 of 2"
    }
   },
   "F": {
@@ -2406,10 +2460,8 @@
  "ped_calls_per_h": {},
  "notes": {
   "plans": "letters A-G = controller plans 10, 11, 20, 34, 37, 17, 31 (Split Monitor band labels); bands read as K/M/N (plan 34) take D, O (plan 10) takes A, L (plan 37) takes E: same controller plan, split read failed its checks; B and C close within 1 s (rounding)",
-  "lead_lag": "measured per plan number from T&A windows: {\"A\": {\"1/2\": \"1 first in 25 of 25\", \"3/4\": \"4 first in 23 of 23\", \"5/6\": \"5 first in 11 of 11\"}, \"B\": {\"1/2\": \"1 first in 38 of 38\", \"3/4\": \"4 first in 49 of 49\", \"5/6\": \"5 first in 26 of 26\"}, \"C\": {\"1/2\": \"1 first in 39 of 39\", \"3/4\": \"4 first in 42 of 42\", \"5/6\": \"5 first in 33 of 33\"}, \"D\": \"not measured: default order\", \"E\": \"not measured: default order\", \"F\": \"not measured: default order\", \"G\": {\"1/2\": \"2 first in 13 of 18\", \"3/4\": \"4 first in 67 of 67\", \"5/6\": \"5 first in 27 of 27\"}}",
+  "lead_lag": "measured per plan number from T&A windows: {\"A\": {\"1/2\": \"1 first in 25 of 25\", \"3/4\": \"4 first in 23 of 23\", \"5/6\": \"5 first in 11 of 11\"}, \"B\": {\"1/2\": \"1 first in 38 of 38\", \"3/4\": \"4 first in 49 of 49\", \"5/6\": \"5 first in 26 of 26\"}, \"C\": {\"1/2\": \"1 first in 39 of 39\", \"3/4\": \"4 first in 42 of 42\", \"5/6\": \"5 first in 33 of 33\"}, \"D\": {\"1/2\": \"2 first in 5 of 7\", \"3/4\": \"4 first in 8 of 8\", \"5/6\": \"5 first in 5 of 5\"}, \"E\": {\"1/2\": \"1 first in 2 of 2\", \"3/4\": \"4 first in 4 of 4\", \"5/6\": \"5 first in 2 of 2\"}, \"F\": \"not measured: default order\", \"G\": {\"1/2\": \"2 first in 13 of 18\", \"3/4\": \"4 first in 67 of 67\", \"5/6\": \"5 first in 27 of 27\"}}",
   "lead_unmeasured": [
-   "D",
-   "E",
    "F"
   ],
   "clearances_min_greens": "medians over 105 train-day T&A windows (controller_tna.json); the single-window clearance.json (2026-08-31 17:05) is kept for comparison",

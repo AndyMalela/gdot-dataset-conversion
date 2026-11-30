@@ -22,6 +22,7 @@ sys.path.insert(0, str(HERE))
 import tna_read  # noqa: E402
 from exit_split import CACHE, DAYS, EXTRA, TIMES, train_guard  # noqa: E402
 
+NIGHT = [(d, t) for d in ("2026-09-02", "2026-09-15", "2026-09-23", "2026-10-06") for t in ("20:30", "23:00", "04:00")]
 FILES = {1: "01", 2: "02", 3: "03", 4: "04", 5: "05", 6: "06", 8: "07"}
 
 
@@ -53,9 +54,9 @@ def segments(disp):
 
 
 def main():
-    train_guard(DAYS + [d for d, _ in EXTRA])
+    train_guard(DAYS + [d for d, _ in EXTRA] + [d for d, _ in NIGHT])
     mins, yel, red, starts_first = defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(Counter)
-    for day, hh in [(d, t) for d in DAYS for t in TIMES] + EXTRA:
+    for day, hh in [(d, t) for d in DAYS for t in TIMES] + EXTRA + NIGHT:
         d = CACHE / f"7111_{day.replace('-', '')}_{hh.replace(':', '')}00_5m_p1234568"
         eps = {}
         for ph, f in FILES.items():
@@ -85,7 +86,7 @@ def main():
                                  for p, v in mins.items() if v},
            "yellow": {p: med(v) for p, v in yel.items()}, "red_clear": {p: med(v) for p, v in red.items()},
            "lead_by_plan_no": {f"{k[0]} {k[1]}": dict(v) for k, v in sorted(starts_first.items())},
-           "source": "controller_from_tna.py, 105 train-day 5-min T&A windows (Step 3 pull), ~0.3 s per pixel"}
+           "source": "controller_from_tna.py, 105 train-day 5-min T&A windows (Step 3 pull) + 12 evening/night windows (plans D, E, F), ~0.3 s per pixel"}
     (HERE / "controller_tna.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
 

@@ -465,3 +465,14 @@ GDOT's NB_T and SB_T are the outer-lane-inclusive through counts, so the rights 
 - 7,726 vehicles, 0 teleports, nothing left unfinished, plan change A → B at 08:15.
 - 7 emergency-braking warnings, mostly driveway right turns merging onto Peachtree NB at 10 mph.
 - Mean delay 28 s (not a result: neighbours, offsets and fits are missing).
+
+### 5b. Evening/night lead-lag (2026-11-30, 12 extra train-day windows: 20:30, 23:00, 04:00 on 4 days)
+
+**Lead/lag by plan:**
+- Plan 34 (D, 19:31–21:47): **P2 leads, NB left lags** (5 of 7 pairs); P4 leads P3; P5 leads P6.
+- Plan 37 (E, 21:47–24:00): P1 leads (2 of 2 pairs, a small sample); P4 leads P3; P5 leads P6.
+- Plan 17 (F, 00:01–06:16): no pairs. At 04:00 the left phases are skipped, so the order cannot be seen. The
+  default order is used (P1 leads), listed in `signal.json` notes.
+
+**Clearances and min greens**, now over 117 windows: changed by ≤ 0.2 s (P6 yellow 3.8 s, P5 red 2.1 s, P6 red 1.8 s).
+`signal.json` was rebuilt.
