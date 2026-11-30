@@ -29,6 +29,7 @@ sys.path.insert(0, str(REPO))
 import tna_read  # noqa: E402
 from atsc.sim.demand import schedule  # noqa: E402
 from exit_split import CACHE, DAYS, TIMES, train_guard  # noqa: E402
+from controller_from_tna import NIGHT  # noqa: E402
 
 FEED = {"7110": 2, "7112": 6}
 F7111 = {2: "02", 6: "06"}
@@ -65,13 +66,13 @@ def green_ends(path):
 
 
 def main():
-    train_guard(DAYS)
+    train_guard(DAYS + [d for d, _ in NIGHT])
     s11 = json.loads((HERE / "signal.json").read_text())
     for nb, ph in FEED.items():
         snb = json.loads((HERE / f"neighbour{nb}" / "signal.json").read_text())
         per = defaultdict(lambda: defaultdict(list))
-        for day in DAYS:
-            for hh in TIMES:
+        for day, hh in [(d, t) for d in DAYS for t in TIMES] + NIGHT:
+            if True:
                 tag = f"{day.replace('-', '')}_{hh.replace(':', '')}00"
                 d11, dnb = CACHE / f"7111_{tag}_5m_p1234568", CACHE / f"{nb}_{tag}_5m_p2648"
                 if not (d11 / "06.jpg").exists() or not (dnb / "03.jpg").exists():

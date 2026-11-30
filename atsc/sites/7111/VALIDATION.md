@@ -82,3 +82,19 @@ counts are broken (Step 0).
 
 **Registration.** Every attempt is registered in this file before it is run: what changes, and why from train-day
 evidence. Failed attempts stay in the record.
+
+## Attempt 1 — registered 2026-11-30, before the fit and before any validation-day run
+
+**Model:** as built in MODEL_LOG Steps 5a–5e.
+- Network: `network/build_net.py`.
+- Controller: `signal.json` from `make_signal.py`, with plans by controller number, measured clearances, min greens,
+  lead/lag and pedestrians.
+- Detectors: `detectors.json`, 12 m zones.
+- Demand: `tmc_7111_5min_split.csv`.
+- Neighbours: pretimed, Peachtree-only, offsets from `offsets.py`.
+
+**Settings:** max recall and passage times fitted on the 26 usable train days by the rule above
+(`validate.py fit-passage`).
+
+**Run:** `validate.py run` on the validation days (2026-10-13..11-06, usable days), then `validate.py score`. The
+criteria above apply unchanged.

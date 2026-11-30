@@ -527,3 +527,21 @@ Read with `tools/atspm_timing.py` (the 137 tool), 15-min windows with pedestrian
   included.
 - **Open for TEST_PLAN** (before testing): score delay over the whole trip (as at 137, where 138's stop was
   included) or at 7111 only. Corridor delay is reported anyway.
+
+**Offsets, final** (`neighbour<id>/offsets.json`). Pulls: 208 daytime windows plus 24 evening/night windows
+(`debug/pull_tna_neighbours_{train,night}.sh`). Empty image files (8 windows) were downloaded again until every image
+loaded.
+
+| 7111 plan (no.) | 7110 offset (P2) | check P6 | 7112 offset (P6) | check P2 |
+|---|---|---|---|---|
+| A (10) | 104.6 s | 112.7 | 23.2 s | 22.9 |
+| B (11) | 112.3 s | 116.2 | 40.2 s | 39.6 |
+| C (20) | 102.3 s | 104.4 | 107.6 s | 107.3 |
+| G (31) | 102.2 s | 114.1 | 4.6 s | 2.7 |
+| D (34) | 84.4 s (8 pairs) | 90.8 | 84.0 s (8 pairs) | 75.3 |
+| E (37) | 63.2 s (6 pairs) | 63.5 | 70.3 s (6 pairs) | 70.2 |
+
+- **Plan F (17, 00:01–06:16):** no measurement. At 04:00 the Peachtree greens rest without ending inside the window,
+  so offset 0 is used — **ASSUMPTION**. At night it hardly matters.
+- **Windows skipped:** three windows on 09-23 (15:00, 17:00, 18:30), where 7110 ran plan 20 while 7111 ran plan 31.
+- **7110's check direction differs by 2–12 s**, because its pretimed P1/P5 are averages.

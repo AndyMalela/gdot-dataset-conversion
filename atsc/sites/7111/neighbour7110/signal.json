@@ -139,7 +139,7 @@
     "6": 73,
     "8": 47
    },
-   "offset_s": 105.3
+   "offset_s": 104.6
   },
   "N11": {
    "plan_no": "11",
@@ -166,7 +166,7 @@
     "6": 73,
     "8": 47
    },
-   "offset_s": 111.6
+   "offset_s": 112.3
   },
   "N20": {
    "plan_no": "20",
@@ -193,7 +193,7 @@
     "6": 73,
     "8": 47
    },
-   "offset_s": 102.0
+   "offset_s": 102.3
   },
   "N31": {
    "plan_no": "31",
@@ -219,7 +219,7 @@
     "6": 91,
     "8": 49
    },
-   "offset_s": 102.5
+   "offset_s": 102.2
   },
   "N34": {
    "plan_no": "34",
@@ -244,7 +244,7 @@
     "6": 68,
     "8": 47
    },
-   "offset_s": 0.0
+   "offset_s": 84.4
   },
   "N37": {
    "plan_no": "37",
@@ -269,7 +269,7 @@
     "6": 58,
     "8": 47
    },
-   "offset_s": 0.0
+   "offset_s": 63.2
   },
   "N48": {
    "plan_no": "48",
@@ -2265,6 +2265,6 @@
    "1/C": 3
   },
   "clearances": "clearance.json (2026-08-31 17:05 (5 min)); phases not in it: 3.5 s yellow, 2.0 s red (ASSUMPTION, side phases only)",
-  "offsets": "offsets.py: P2 green end vs 7111 P2, same T&A windows, train days; plans without a measurement: ['N17', 'N34', 'N37', 'N48'] -> offset 0 (ASSUMPTION)"
+  "offsets": "offsets.py: P2 green end vs 7111 P2, same T&A windows, train days; plans without a measurement: ['N17', 'N48'] -> offset 0 (ASSUMPTION)"
  }
 }

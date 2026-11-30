@@ -3,8 +3,10 @@
  "feeding_phase": 6,
  "offset_s": {
   "N10": 23.2,
-  "N11": 40.4,
-  "N20": 107.4,
+  "N11": 40.2,
+  "N20": 107.6,
+  "N34": 84.0,
+  "N37": 70.3,
   "N31": 4.6
  },
  "rows": [
@@ -13,13 +15,13 @@
    "plan_nb": "N10",
    "cycle": 140,
    "P2": {
-    "pairs": 22,
+    "pairs": 24,
     "delta_s": 60.3,
     "spread_s": 0.5,
     "offset_s": 22.9
    },
    "P6": {
-    "pairs": 22,
+    "pairs": 24,
     "delta_s": 60.3,
     "spread_s": 0.4,
     "offset_s": 23.2
@@ -30,16 +32,16 @@
    "plan_nb": "N11",
    "cycle": 140,
    "P2": {
-    "pairs": 44,
-    "delta_s": 71.8,
-    "spread_s": 4.3,
-    "offset_s": 39.9
+    "pairs": 52,
+    "delta_s": 71.5,
+    "spread_s": 4.0,
+    "offset_s": 39.6
    },
    "P6": {
-    "pairs": 44,
-    "delta_s": 72.0,
-    "spread_s": 4.2,
-    "offset_s": 40.4
+    "pairs": 52,
+    "delta_s": 71.8,
+    "spread_s": 3.9,
+    "offset_s": 40.2
    }
   },
   {
@@ -47,16 +49,50 @@
    "plan_nb": "N20",
    "cycle": 140,
    "P2": {
-    "pairs": 44,
-    "delta_s": 4.8,
-    "spread_s": 6.6,
-    "offset_s": 107.1
+    "pairs": 52,
+    "delta_s": 5.0,
+    "spread_s": 6.1,
+    "offset_s": 107.3
    },
    "P6": {
-    "pairs": 44,
-    "delta_s": 4.8,
-    "spread_s": 6.6,
-    "offset_s": 107.4
+    "pairs": 52,
+    "delta_s": 5.0,
+    "spread_s": 6.1,
+    "offset_s": 107.6
+   }
+  },
+  {
+   "plan_7111": "D",
+   "plan_nb": "N34",
+   "cycle": 130,
+   "P2": {
+    "pairs": 8,
+    "delta_s": 4.5,
+    "spread_s": 13.0,
+    "offset_s": 75.3
+   },
+   "P6": {
+    "pairs": 8,
+    "delta_s": 122.9,
+    "spread_s": 8.0,
+    "offset_s": 84.0
+   }
+  },
+  {
+   "plan_7111": "E",
+   "plan_nb": "N37",
+   "cycle": 120,
+   "P2": {
+    "pairs": 6,
+    "delta_s": 109.2,
+    "spread_s": 0.0,
+    "offset_s": 70.2
+   },
+   "P6": {
+    "pairs": 6,
+    "delta_s": 109.0,
+    "spread_s": 0.0,
+    "offset_s": 70.3
    }
   },
   {
@@ -64,13 +100,13 @@
    "plan_nb": "N31",
    "cycle": 160,
    "P2": {
-    "pairs": 59,
-    "delta_s": 68.1,
-    "spread_s": 5.5,
-    "offset_s": 2.4
+    "pairs": 71,
+    "delta_s": 68.4,
+    "spread_s": 5.0,
+    "offset_s": 2.7
    },
    "P6": {
-    "pairs": 44,
+    "pairs": 52,
     "delta_s": 52.0,
     "spread_s": 0.2,
     "offset_s": 4.6
