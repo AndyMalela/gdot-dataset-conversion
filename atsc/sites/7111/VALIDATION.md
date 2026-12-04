@@ -558,3 +558,24 @@ those links no permissive service in those plans).
   0.55–0.92). Reported.
 
 **Then (unchanged):** passage refit, `run`, `score`.
+
+## Results — attempt 7 (run 2026-12-04)
+
+**Passage refit:** P1 12, P3 8, P4 12, P5 8, P8 12 s. Three phases are still at the 12 s edge, so attempt 7 stops
+here, as registered.
+
+**Validation:**
+- **V1:** 32/35 within 3 s, worst 7.9 s (P1 plan F) → **FAIL**.
+- **V2:** 28/35 within 15 points, worst 41 (P3 plan A) → **FAIL**.
+- **V3:** 30/35 (reported).
+- **V5:** PASS.
+- **Not accepted.** Files: `validation/attempt7/`.
+
+**What the protected-only morning NB left did:**
+- P1 plan A gap-outs +30 → **+7**: the morning NB left now matches.
+- P1 plan B −8 → −23: with no flashing yellow, the arrow keeps more cars and, at a 12 s gap time, gaps out less
+  than the field.
+- P1 plan D skips −3 → −12.
+- Other pairs are much as in attempt 6. Still off: P3 plans A/C +41/+27, P8 plan G +35, P1 plan F +7.9 s.
+
+**Next:** attempt 8 — measure the gap time directly instead of fitting it.

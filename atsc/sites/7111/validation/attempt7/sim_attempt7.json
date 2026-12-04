@@ -1,0 +1,26 @@
+{
+ "source": "2026-11-30: initial settings; nothing fitted yet. Driver model = SUMO defaults; controller passage times to be fitted on train days (as 137)",
+ "vtype": {
+  "jmTimegapMinor": 4.0
+ },
+ "step": 0.5,
+ "passage_s": 2.0,
+ "controller": {
+  "source": "fitted on train weekdays (validate.py fit-passage, VALIDATION.md 'Settings before attempt 1'): an EFFECTIVE gap time (absorbs detector behaviour the model does not reproduce), disclosed",
+  "max_recall": {
+   "B": [
+    3,
+    8
+   ]
+  },
+  "passage_s": {
+   "1": 12.0,
+   "3": 8.0,
+   "4": 12.0,
+   "5": 8.0,
+   "8": 12.0
+  }
+ },
+ "depart_lane": "sorted",
+ "vtype_source": "attempt 7 (calibrate_permissive.py): jmTimegapMinor 4.0 s won the registered rule (mean |diff| 0.155 vs 0.182 at the 1 s default)"
+}
