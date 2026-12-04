@@ -42,6 +42,7 @@ H0, H1 = 6, 24
 # chart file -> detector rows in chart order (labels checked on 7111_20260910_2200: 01 ch1; 03 ch9, ch10;
 # 04 ch11, ch12; 05 ch19; 07 ch31)
 CHARTS = {"01.jpg": [1], "03.jpg": [9, 10], "04.jpg": [11, 12], "05.jpg": [19], "07.jpg": [31]}
+DRIVEWAY_MAX = 46.9                 # D_in length 47.02 m (network); the 48 m grid point is 46.9 m there
 PHASE = {1: 1, 9: 3, 10: 3, 11: 4, 12: 4, 19: 5, 31: 8}
 
 
@@ -162,7 +163,10 @@ def sim():
     adds = {}
     for L in GRID:
         adds[L] = OUT / f"detectors_{L}m.add.xml"
-        build(HERE, net_file(HERE), adds[L], zone_override=float(L))
+        spec = json.loads((HERE / "detectors.json").read_text())
+        for d in spec["detectors"]:              # the driveway lanes are 47.0 m long: a zone cannot exceed them
+            d["zone_m"] = min(float(L), DRIVEWAY_MAX) if d["leg"] == "WB" else float(L)
+        build(HERE, net_file(HERE), adds[L], spec=spec)
     occ = defaultdict(lambda: defaultdict(list))
     with ProcessPoolExecutor(min(22, len(GRID) * len(ds))) as pool:
         for L, out in pool.map(job, [(d, L, adds[L]) for L in GRID for d in ds]):

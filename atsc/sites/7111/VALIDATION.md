@@ -198,3 +198,58 @@ the method accepted at 137 (`atsc/sites/137/calibrate_zones.py`):
 **Then:** refit max recall and passage on the train days by the unchanged rule (`validate.py fit-passage`). Then
 `run` + `score` on the same validation days, with the criteria unchanged. If the fitted gap times still sit at the
 12 s edge, that is reported as is.
+
+## Zone fit — attempt 3 (run 2026-12-04, train days)
+
+Files: `calibration_zones/field_occupancy.json`, `calibration_zones/sim_occupancy.json`.
+
+**Field:** 49 train-day windows; 3 charts were skipped because the reader found a different number of detector rows.
+
+| zone | phase | field occupancy, median s (n) | model median at 8 / 12 / 16 / 20 / 24 / 30 / 36 / 48 m | chosen |
+|---|---|---|---|---|
+| ch1 | P1 NB left | 3.01 (48) | 1.5 / 1.5 / 1.5 / 2.0 / 2.0 / 2.5 / 3.0 / 3.5 | 36 m |
+| ch9 | P3 Collier left 1 | 3.37 (29) | 1.5 / 1.5 / 2.0 / 2.0 / 2.5 / 3.0 / 3.5 / 4.5 | 36 m |
+| ch10 | P3 Collier left 2 | 3.08 (39) | 1.5 / 1.5 / 2.0 / 2.0 / 2.0 / 2.5 / 2.5 / 2.5 | 30 m |
+| ch11 | P4 driveway left | 2.13 (30) | 3.0 / 4.0 / 5.0 / 6.0 / 7.0 / 8.0 / 9.0 / 9.5 | 8 m (grid edge) |
+| ch12 | P4 driveway thru-right | 2.93 (39) | 3.0 / 4.0 / 5.0 / 6.0 / 6.5 / 8.0 / 9.0 / 9.5 | 8 m |
+| ch19 | P5 SB left | 2.79 (6) | 1.5 / 1.5 / 2.0 / 2.0 / 2.5 / 3.0 / 3.5 / 4.0 | 30 m |
+| ch31 | P8 Collier thru-right | 3.23 (102) | 1.5 / 1.5 / 2.0 / 2.0 / 2.5 / 3.0 / 3.5 / 4.5 | 30 m |
+
+- **Result:** the Peachtree left zones and the Collier zones come out at 30–36 m, not 12 m. The driveway zones come
+  out at the 8 m grid edge.
+- **Driveway caveat:** model vehicles there drive at the assumed 10 mph, so even a short zone stays occupied longer
+  than in the field.
+- **Grid limit:** at 48 m the driveway zones are capped at the lane length, 46.9 m.
+- **Few samples:**
+  - ch19 (SB left) has only 6 field samples; its protected green is short and rare.
+  - ch10's model median stops rising at 2.5 s from 24 m on.
+- **Measurement limit (same as at 137):** the model runs at 0.5 s steps, so model medians move in 0.5 s jumps. On
+  5-min charts a car's "on" and "off" markers overlap when it occupies the zone for less than about 2 s. Short
+  field occupancies can be missed, so the field medians may be slightly too high.
+
+## Results — attempt 3 (run 2026-12-04)
+
+**Passage refit (train days):** same settings as attempts 1–2: max recall B: P3, P8; passage 12/12/12/10/12 s.
+- The longer zones change the fit errors at 12 s: P8 38 → 9 points, P3 25 → 22, P1 9 → 16 (worse).
+
+**Validation:**
+- **V1:** 26/35 within 3 s (attempt 2: 29), worst 7.4 s (P1 plan E) → **FAIL**.
+- **V2:** 26/35 within 15 points (same as attempt 2), worst 36 → **FAIL**.
+- **V3:** 30/35 → PASS (reported).
+- **V5:** PASS.
+- **Not accepted.** Files: `validation/attempt3/`.
+
+**What changed against attempt 2:**
+- **% gap-outs:**
+  - P8 plan G +32 → +22.
+  - P3 plan A +37 → +33, plan G −5 → −12.
+  - P1 and P3 at night are unchanged (P3 E/F +36).
+- **Avg split:** three pairs moved just past 3 s: P4 A −3.0, P4 E −3.5, P8 G −3.7.
+
+**Reading:** the measured zones are physically closer to the field (30–36 m), but they do not fix the remaining
+misses. Those misses do not move with either the gap time or the zone length:
+- P3 at night is +36 at every gap time on the train days.
+- P1 in plans D and G (the plans where the NB left lags) is −29 / −20 at every gap time.
+
+So the remaining misses are in how the controller sequences and ends phases (lagging P1; P3 at night ending at its
+force-off a third of the time in the field), not in detection.
