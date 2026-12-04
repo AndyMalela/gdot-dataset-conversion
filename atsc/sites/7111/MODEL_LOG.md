@@ -562,3 +562,19 @@ loaded.
   - The NB left presence zone ch1 shows about a third of the vehicles that its count zone ch65 shows.
   - TMC NB_L follows ch65, so the model's demand is right. Not changed.
 - **Effect:** see VALIDATION.md, attempt 3 (not accepted; the gap-time fit is unchanged).
+
+## Step 7 — termination labels, floating force-off, zone reach (attempts 4–5, 2026-12-04)
+
+- **Labels (attempt 4):** per-cycle Split Monitor dots were compared with T&A charts of the same cycles (train day
+  2026-08-31).
+  - A side-street phase (P8) that rested until ring 1 was forced off is logged as force-off by GDOT.
+  - A lagging Peachtree left (P1) that rested until the coordinated barrier is logged as gap-out.
+  - Engine option `force_at_force_off_noncoord` (labels only).
+- **Floating force-off per plan (attempt 4):** `force_off_mode.py`, 137's p85-vs-split rule applied per (phase,
+  plan). Result in `force_off.json`.
+- **Zone reach past the stop line (attempt 5):** `calibrate_into.py`. L and J are fitted jointly to two field times:
+  single-vehicle occupancy and the clear time of the car waiting at green start.
+  - `atsc/sim/detectors.py` now places `into_junction` on turn-only lanes too, along the lane's own movement.
+  - Reach is capped where SUMO splits the turn path: P1 4.9 m, P5 7.9 m, driveway left 7.7 m.
+- **Validation:** attempt 4 passed V1 (28/35); attempt 5 passed V1 (30/35). V2 fails on P3 (Collier left) at night:
+  +33/+35 (see VALIDATION.md).
