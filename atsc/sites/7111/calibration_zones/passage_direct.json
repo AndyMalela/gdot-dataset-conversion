@@ -1,0 +1,49 @@
+{
+ "P1": {
+  "greens": 51,
+  "short_greens": 0,
+  "passage_est_s": null,
+  "p25_p75": null,
+  "all_tails_median": 3.52
+ },
+ "P3": {
+  "greens": 67,
+  "short_greens": 7,
+  "passage_est_s": 2.93,
+  "p25_p75": [
+   2.86,
+   2.93
+  ],
+  "all_tails_median": 2.93
+ },
+ "P4": {
+  "greens": 63,
+  "short_greens": 34,
+  "passage_est_s": 2.93,
+  "p25_p75": [
+   2.79,
+   2.93
+  ],
+  "all_tails_median": 2.93
+ },
+ "P5": {
+  "greens": 36,
+  "short_greens": 4,
+  "passage_est_s": 2.79,
+  "p25_p75": [
+   2.64,
+   2.93
+  ],
+  "all_tails_median": 2.86
+ },
+ "P8": {
+  "greens": 48,
+  "short_greens": 37,
+  "passage_est_s": 2.64,
+  "p25_p75": [
+   2.35,
+   2.93
+  ],
+  "all_tails_median": 2.64
+ }
+}

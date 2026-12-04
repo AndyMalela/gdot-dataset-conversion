@@ -579,3 +579,43 @@ here, as registered.
 - Other pairs are much as in attempt 6. Still off: P3 plans A/C +41/+27, P8 plan G +35, P1 plan F +7.9 s.
 
 **Next:** attempt 8 — measure the gap time directly instead of fitting it.
+
+## Attempt 8 — registered 2026-12-04, before its zone fit, validation run and score
+
+**Evidence** (train days; `passage_direct.py`, `calibrate_zones/passage_direct.json`, `field_calls.json`):
+- **The controller's gap time is measured, not fitted.**
+  - GDOT's T&A charts draw the phase call: event 43 = call on, event 44 = call off. In a green that ends with no new
+    call, the time from the last call drop to the green's end is the gap time.
+  - Medians: P3 2.93 s, P4 2.93 s, P5 2.79 s, P8 2.64 s (from greens shorter than any split); P1 3.52 s (all greens).
+  - The values are tight (p25–p75 within about 0.3 s): about 3 s, not 12 s.
+- **The phase call stays on much longer than a single presence zone.** Each lane also has a count zone assigned to
+  the phase. Medians:
+
+  | phase | call length inside green (single vehicle) | call clear time at green start |
+  |---|---|---|
+  | P1 | 2.9 s | 9.5 s |
+  | P3 | 3.2 s | 14.7 s |
+  | P4 | 2.4 s | 13.0 s |
+  | P5 | 2.9 s | 8.1 s |
+  | P8 | 3.5 s | 33.4 s |
+
+  - With a 3 s gap time, this long call is what keeps the field's daytime greens long. Attempts 1–7 fitted a 12 s
+    gap time to stand in for it.
+
+**Changes (two, both measured):**
+1. **Gap time = measured,** rounded to the 0.5 s model step: P1 3.5, P3 3.0, P4 3.0, P5 3.0, P8 2.5 s. No
+   passage fit is run.
+   - Max recall by the unchanged train-day rule: B: P3, P8.
+2. **Stop-bar zones fitted to the phase call** (`calibrate_calls.py`):
+   - Per phase, one zone length L and one reach past the stop line J for all its zones.
+   - Joint grid L {8–36} × J {0–20} m, 4 train weekdays, with the measured gap times.
+   - Chosen by the smallest summed relative error of the two call times.
+   - Replaces the attempt-5 zone settings.
+
+**Kept from attempt 7:**
+- the label rule;
+- floating force-off per plan, including the P3 night cap;
+- protected-only NB left in plans A and B;
+- `jmTimegapMinor` 4 s.
+
+**Then:** `run` + `score` on the same validation days, with the criteria unchanged.
