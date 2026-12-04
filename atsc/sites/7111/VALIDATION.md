@@ -328,3 +328,34 @@ same validation days, with the criteria unchanged.
 - This can be measured on the charts: the time from green start until the first waiting car's zone goes off. It
   would be fitted together with the zone length from attempt 3.
 - **NB left in the morning:** too many permissive lefts in the model (5–7 % in the field against 26–37 %).
+
+## Attempt 5 — registered 2026-12-04, before its zone fit results, passage fit and validation run
+
+**One change: where each stop-bar zone sits.**
+- Attempt 3 fitted only the length upstream of the stop line (L). Now each zone also gets a reach J past the stop
+  line, into the vehicles' path. This uses the existing `into_junction` option of `atsc/sim/detectors.py`, extended
+  to turn-only lanes.
+- **Field:** two times per zone, from the same train-day T&A windows (`calibrate_into.py field`):
+  - **PASS:** attempt 3's single-vehicle occupancy.
+  - **CLEAR:** the time from green start until the zone of the car already waiting there goes off.
+- **Field medians, PASS / CLEAR:**
+
+  | zone | PASS s | CLEAR s |
+  |---|---|---|
+  | ch1 | 3.45 | 10.9 |
+  | ch9 | 3.37 | 6.2 |
+  | ch10 | 3.08 | 9.6 |
+  | ch11 | 2.13 | 5.0 |
+  | ch12 | 2.86 | 9.7 |
+  | ch19 | 2.79 | 7.6 |
+  | ch31 | 3.23 | 11.9 |
+
+  - 50 windows: the 48 + the night probe + one extra 07:05 window fetched for the attempt-4 diagnosis, all train
+    days.
+- **Model:** joint grid L {8, 12, 16, 24, 30, 36} m × J {0, 4, 8, 12, 16, 20} m, on 4 train weekdays.
+  - The chosen pair per zone minimises the summed relative error of the two times.
+  - J is capped by the first internal lane of the movement: P1 4.9 m, P5 7.9 m, driveway left 7.7 m.
+- Nothing in the zone fit reads gap-out shares or validation-day values.
+
+**Then:** refit max recall and passage on the train days, then `run` + `score` with the criteria unchanged. The
+attempt-4 label and floating force-off rules stay.

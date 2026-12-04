@@ -44,7 +44,9 @@ def build(site_dir, net_file, out_file, zone_override=None, spec=None):
         into = d.get("into_junction")
         if d["kind"] == "stopbar" and isinstance(into, (int, float)) and into > 0:
             # zone continues `into` m past the stop line along the lane's straight movement (internal lane)
-            via = next(c.getViaLaneID() for c in lane.getOutgoing() if c.getDirection() == "s")
+            # along the lane's straight movement; a turn-only lane (7111 Collier lefts) follows its own movement
+            outs = lane.getOutgoing()
+            via = next((c.getViaLaneID() for c in outs if c.getDirection() == "s"), outs[0].getViaLaneID())
             vl = net.getLane(via)
             end = min(float(into), vl.getLength())
             if zone < 0.5:
