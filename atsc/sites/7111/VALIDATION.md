@@ -359,3 +359,43 @@ same validation days, with the criteria unchanged.
 
 **Then:** refit max recall and passage on the train days, then `run` + `score` with the criteria unchanged. The
 attempt-4 label and floating force-off rules stay.
+
+## Zone fit and results — attempt 5 (run 2026-12-04)
+
+**Zone fit (train days, `calibration_zones/sim_into.json`).** Chosen length L upstream / reach J past the stop line,
+with field vs model CLEAR time:
+
+| zone | L | J | CLEAR s, field / model |
+|---|---|---|---|
+| ch1 | 30 m | 4.9 m (capped) | 10.9 / 9.0 |
+| ch9 | 36 m | 0 | 6.2 / 7.0 |
+| ch10 | 12 m | 14.2 m (capped) | 9.6 / 8.5 |
+| ch11 | 8 m | 0 | 5.0 / 7.5 |
+| ch12 | 8 m | 20 m | 9.7 / 5.5 |
+| ch19 | 24 m | 7.9 m (capped) | 7.6 / 4.0 |
+| ch31 | 30 m | 16 m | 11.9 / 9.5 |
+
+- Model PASS is 3.0–3.5 s for every zone, against 2.1–3.5 s in the field.
+
+**Passage refit:** max recall B: P3, P8; passage P1 12, P3 12, P4 12, P5 8 (was 10), P8 12 s.
+
+**Validation:**
+- **V1:** 30/35 within 3 s, worst 5.9 s (P1 plan F) → **PASS**.
+- **V2:** 27/35 within 15 points, worst 35 → **FAIL**.
+  - Over 30: P3 plan E +33, plan F +35.
+  - Over 15: P3 plan A +28; P1 plan A +20, plan F +17; P8 plan G +20; P3 plans D/G and P5 plan D at the 15
+    border.
+- **V3:** 31/35 → PASS (reported).
+- **V5:** PASS.
+- **Not accepted.** Files: `validation/attempt5/`.
+
+**Against attempt 4:**
+- Better: P1 plan A +29 → +20; P3 plan A +33 → +28; V1 28 → 30.
+- V2 count 28 → 27: P3 plan D −9 → −15 and plan G −12 → −15 now sit at the border.
+- The Collier left at night is still +33/+35.
+
+**What is left:** one phase, P3 (Collier left), at night and in the morning plan.
+- At night (plan E, train-day charts), P4 leads P3 as modelled. Field P3 greens last 9–20 s and end together with P8.
+- The model's P3 greens are about 4–5 s longer and end by gap. The 12 s effective gap time holds them after the
+  last car.
+- The same gap time is needed for the daytime plans, where the field runs P3 close to its force-off.

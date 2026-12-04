@@ -32,7 +32,8 @@
    "ch": 1,
    "hardware": "Wavetronix Matrix",
    "note": "711101 stop bar presence, NB left lane (P1, permissive in P6)",
-   "zone_m": 36.0
+   "zone_m": 30.0,
+   "into_junction": 8.0
   },
   {
    "phase": 3,
@@ -42,7 +43,8 @@
    "ch": 9,
    "hardware": "Wavetronix Matrix",
    "note": "711109 stop bar presence, Collier left lane 1 (P3)",
-   "zone_m": 36.0
+   "zone_m": 36.0,
+   "into_junction": 0.0
   },
   {
    "phase": 3,
@@ -52,7 +54,8 @@
    "ch": 10,
    "hardware": "Wavetronix Matrix",
    "note": "711110 stop bar presence, Collier left lane 2 (P3)",
-   "zone_m": 30.0
+   "zone_m": 12.0,
+   "into_junction": 16.0
   },
   {
    "phase": 4,
@@ -62,7 +65,8 @@
    "ch": 11,
    "hardware": "Wavetronix Matrix",
    "note": "711111 stop bar presence, driveway left lane (P4)",
-   "zone_m": 8.0
+   "zone_m": 8.0,
+   "into_junction": 0.0
   },
   {
    "phase": 4,
@@ -72,7 +76,8 @@
    "ch": 12,
    "hardware": "Wavetronix Matrix",
    "note": "711112 stop bar presence, driveway through+R lane (P4)",
-   "zone_m": 8.0
+   "zone_m": 8.0,
+   "into_junction": 20.0
   },
   {
    "phase": 5,
@@ -82,7 +87,8 @@
    "ch": 19,
    "hardware": "Wavetronix Matrix",
    "note": "711119 stop bar presence, SB left lane (P5, permissive in P2)",
-   "zone_m": 30.0
+   "zone_m": 24.0,
+   "into_junction": 8.0
   },
   {
    "phase": 8,
@@ -92,7 +98,8 @@
    "ch": 31,
    "hardware": "Wavetronix Matrix",
    "note": "711131 stop bar presence, Collier through+R lane (P8)",
-   "zone_m": 30.0
+   "zone_m": 30.0,
+   "into_junction": 16.0
   },
   {
    "phase": 2,
@@ -149,5 +156,5 @@
   "field_vs_model": "In the field, P2 and P6 (Peachtree through, coordinated) have no stop-bar presence zone; the model turns their stop-line count zones into presence zones so every controller (incl. RL) reads the same kind of input, as at 137. GDOT's coordinated plan does not use them (P2/P6 never gap out).",
   "right_filter": "zones whose note contains 'right' are dropped from queue features (atsc/sim/maxpressure.py, atsc/rl/agent.py; 137 lesson 2026-11-16). 7111 has no right-only lane, so no note contains the word."
  },
- "zone_m_source": "attempt 3 (calibrate_zones.py): per-zone length whose simulated single-vehicle occupancy (median, activations inside one own green) matches the field's (48 train-day T&A windows); grid [8, 12, 16, 20, 24, 30, 36, 48] m on 6 train weekdays; other zones keep stopbar_zone_m"
+ "zone_m_source": "attempt 5 (calibrate_into.py): per zone, length L upstream of the stop line and reach J past it, fitted jointly to the field's single-vehicle occupancy and the clear time of the vehicle waiting at green start (49 train-day T&A windows); other zones keep stopbar_zone_m"
 }

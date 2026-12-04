@@ -1,11 +1,11 @@
 <additional>
-  <laneAreaDetector id="ch1" lane="P12_nb_2" endPos="195.95" length="36.00" period="86400" file="NUL"/>
+  <laneAreaDetector id="ch1" lanes="P12_nb_2 :J7111_11_0" pos="165.95" endPos="4.94" period="86400" file="NUL"/>
   <laneAreaDetector id="ch9" lane="C_in_1" endPos="92.01" length="36.00" period="86400" file="NUL"/>
-  <laneAreaDetector id="ch10" lane="C_in_2" endPos="92.01" length="30.00" period="86400" file="NUL"/>
+  <laneAreaDetector id="ch10" lanes="C_in_2 :J7111_14_1" pos="80.01" endPos="14.15" period="86400" file="NUL"/>
   <laneAreaDetector id="ch11" lane="D_in_1" endPos="47.02" length="8.00" period="86400" file="NUL"/>
-  <laneAreaDetector id="ch12" lane="D_in_0" endPos="47.02" length="8.00" period="86400" file="NUL"/>
-  <laneAreaDetector id="ch19" lane="P10_sb_3" endPos="170.87" length="30.00" period="86400" file="NUL"/>
-  <laneAreaDetector id="ch31" lane="C_in_0" endPos="92.01" length="30.00" period="86400" file="NUL"/>
+  <laneAreaDetector id="ch12" lanes="D_in_0 :J7111_6_0" pos="39.02" endPos="20.00" period="86400" file="NUL"/>
+  <laneAreaDetector id="ch19" lanes="P10_sb_3 :J7111_4_0" pos="146.87" endPos="7.92" period="86400" file="NUL"/>
+  <laneAreaDetector id="ch31" lanes="C_in_0 :J7111_13_0" pos="62.01" endPos="16.00" period="86400" file="NUL"/>
   <laneAreaDetector id="ch69" lane="P10_sb_0" endPos="170.87" length="12.00" period="86400" file="NUL"/>
   <laneAreaDetector id="ch70" lane="P10_sb_1" endPos="170.87" length="12.00" period="86400" file="NUL"/>
   <laneAreaDetector id="ch71" lane="P10_sb_2" endPos="170.87" length="12.00" period="86400" file="NUL"/>
