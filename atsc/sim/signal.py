@@ -38,11 +38,14 @@ def load_site(site_dir, net_file):
     return sig, det, lp, max(links) + 1
 
 
-def link_state(display, lp, n_links):
-    """per-link SUMO state from the active phases' display (same rule as EXP-007..009)."""
+def link_state(display, lp, n_links, protected_only=()):
+    """per-link SUMO state from the active phases' display (same rule as EXP-007..009).
+    protected_only: left-turn phases whose links get no permissive service in the current plan (7111 plans A/B)."""
     chars = []
     for i in range(n_links):
         prot, perm, rtor = lp.get(i, (set(), set(), False))
+        if prot & set(protected_only):
+            perm = set()
         if any(display.get(p) == "G" for p in prot):
             c = "G"
         elif any(display.get(p) == "G" for p in perm):
@@ -170,7 +173,8 @@ class SumoSignal:
             off = p["offset_s"] + math.floor((now - p["offset_s"]) / p["cycle"]) * p["cycle"]
         rings = ({int(r): tuple(tuple(g) for g in gs) for r, gs in p["rings"].items()} if "rings" in p else None)
         return Plan(name, p["cycle"], {int(k): v for k, v in p["splits"].items()}, tuple(p["coordinated"]), offset=off,
-                    floating=tuple(p.get("floating_force_off", ())), rings=rings)
+                    floating=tuple(p.get("floating_force_off", ())), rings=rings,
+                    protected_only=tuple(p.get("protected_only", ())))
 
     def _own_plan_at(self, now):
         cur = [p for t0, p in self._own if t0 <= now][-1:] or [self._own[0][1]]
@@ -205,7 +209,8 @@ class SumoSignal:
         if self.rec is not None:
             self._record(peds)
         disp = self.engine.tick(self.now, calls, ends, peds)
-        state = link_state(disp, self.lp, self.n_links)
+        po = self.engine.plan.protected_only if self.engine.plan is not None else ()
+        state = link_state(disp, self.lp, self.n_links, po)
         if state != self._last_state:
             self.conn.trafficlight.setRedYellowGreenState(self.tls, state)
             self._last_state = state

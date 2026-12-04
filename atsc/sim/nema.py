@@ -45,6 +45,7 @@ class Plan:
     offset: float = 0.0
     floating: tuple[int, ...] = ()  # phases with a floating force-off: green capped at split - yellow - red
     rings: dict | None = None       # this plan's service order (lead/lag), if it differs from the site's default
+    protected_only: tuple[int, ...] = ()   # left-turn phases with no permissive (flashing yellow) service in this plan
 
 
 @dataclass

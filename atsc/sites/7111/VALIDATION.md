@@ -522,3 +522,39 @@ come from vehicles rather than from a long gap time?
 **Then:** `run` + `score` on the same validation days, with the criteria unchanged.
 - If the refit gap times are still at the 12 s edge, attempt 7 stops there and reports it. A direct gap-time
   measurement would then be registered as attempt 8.
+
+### Attempt 7 — calibration result and amendment 1 (2026-12-04, before the passage fit and the validation run)
+
+**Gap-acceptance grid** (`calibration_zones/permissive_sim.json`):
+- `jmTimegapMinor` 4.0 s wins by the registered rule: mean |diff| 0.155, against 0.182 at the 1 s default. It is
+  applied (`sim.json` vtype).
+- The setting barely moves the shares:
+  - NB left 07:00: 0.22 at 1 s, 0.14 even at 6 s; field 0.06.
+  - SB left: about 0.33–0.59 at every value; field 0.55–0.92.
+- So gap acceptance is not the main cause.
+
+**Why — the field pattern runs against the opposing flow** (TMC, train-day means at the window times):
+
+| window | NB left share outside arrow | opposing SB through |
+|---|---|---|
+| 07:00 | 0.06 | 568/h |
+| 10:00 | 0.05 | 690/h |
+| 12:00 | 0.30 | 976/h |
+| 17:00 | 0.60 | 1,233/h |
+
+- With the lightest opposing flow, the morning has almost no flashing-yellow turns.
+- Of the few morning vehicles counted outside the arrow, about half are counted ≤ 6 s after the yellow ends. Those
+  are late counts of the arrow's own queue, from where the count zone sits. At 12:00 and 17:00 almost all are
+  counted later, during the opposing green.
+- **Reading:** GDOT runs the NB left **protected-only** (no flashing yellow) in the morning plans A and B. This is
+  inferred from the data. The time-of-day setting itself is not published in ATSPM. Disclosed.
+
+**Amendment 1:** NB left (P1) protected-only in plans A and B (`signal.json` `protected_only`; `signal.py` gives
+those links no permissive service in those plans).
+- **Rule:** a plan's left turn is protected-only when its field share outside the arrow is ≤ 10 % in every window of
+  that plan. This holds for NB left in A (07:00) and B (08:30, 10:00). It holds for no SB left window and for no NB
+  window in other plans.
+- **Not addressed:** SB left turners are less permissive in the model than in the field (0.33–0.59 against
+  0.55–0.92). Reported.
+
+**Then (unchanged):** passage refit, `run`, `score`.
