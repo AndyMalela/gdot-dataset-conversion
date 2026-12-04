@@ -192,6 +192,11 @@ class NemaEngine:
         s.yellow_end = self.now + ph.yellow
         s.clr_end = self.now + ph.yellow + ph.red
 
+    def _group_has_coordinated(self):
+        """the current barrier group holds a coordinated phase (7111: the group of P1/P2/P5/P6)"""
+        grp = {p for r in self.rings.values() for p in r[self.group]}
+        return bool(grp & set(self.plan.coordinated))
+
     def _min_done(self, s):
         return self.now - s.start >= self.ph[s.phase].min_service(s.ped) - 1e-9
 
@@ -274,7 +279,8 @@ class NemaEngine:
                 if self.r[x].mode == REST:
                     how = self.r[x].pending or "gap"
                     if (self.rest_force_label and self.plan is not None and how == "gap"
-                            and now >= self.r[x].force_off - 1.0):
+                            and now >= self.r[x].force_off - 1.0
+                            and (self.rest_force_label != "noncoord" or not self._group_has_coordinated())):
                         how = "force"
                     self._end_green(x, how, barrier=True)
         if all(self.r[x].mode == WAIT for x in (1, 2)):

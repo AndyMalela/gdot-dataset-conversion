@@ -118,7 +118,10 @@ class SumoSignal:
                           max_green=mx, recall=v["recall"], ped_actuated=v.get("ped_actuated", False))
         rings = {int(r): tuple(tuple(g) for g in gs) for r, gs in self.sig["rings"].items()}
         self.engine = NemaEngine(rings, ph, None, skip_uncalled=skip_uncalled)
-        self.engine.rest_force_label = self.sig.get("termination_label") == "force_at_force_off"
+        # "force_at_force_off": every resting phase ended at its force-off is labelled force (7111 attempts 2-3);
+        # "force_at_force_off_noncoord": only in a barrier group without coordinated phases (7111 attempt 4)
+        self.engine.rest_force_label = {"force_at_force_off": "all",
+                                        "force_at_force_off_noncoord": "noncoord"}.get(self.sig.get("termination_label"), False)
         if mode == "plan":
             self._sched = self._schedule(dt.date.fromisoformat(day))
             self.engine.plan_provider = self._plan_at

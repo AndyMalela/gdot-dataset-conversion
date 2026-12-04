@@ -139,7 +139,7 @@ def main():
         "rings": DEFAULT_RINGS, "phases": {str(q): v for q, v in sorted(phases.items())}, "plans": plans,
         "schedule_by_date": schedule, "canonical_schedule": {"weekday": [list(x) for x in canonical]},
         "ped_calls_per_h": {str(k): v for k, v in ped_rate.items()},
-        "termination_label": "force_at_force_off",
+        "termination_label": "force_at_force_off_noncoord",
         "notes": {
             "plans": "letters A-G = controller plans 10, 11, 20, 34, 37, 17, 31 (Split Monitor band labels); bands read "
                      "as K/M/N (plan 34) take D, O (plan 10) takes A, L (plan 37) takes E: same controller plan, split "

@@ -188,7 +188,11 @@
     "3/4": "4 first in 23 of 23",
     "5/6": "5 first in 11 of 11"
    },
-   "offset_s": 0.0
+   "offset_s": 0.0,
+   "floating_force_off": [
+    4,
+    8
+   ]
   },
   "B": {
    "plan_no": "11",
@@ -277,7 +281,13 @@
     "3/4": "4 first in 49 of 49",
     "5/6": "5 first in 26 of 26"
    },
-   "offset_s": 0.0
+   "offset_s": 0.0,
+   "floating_force_off": [
+    1,
+    4,
+    5,
+    8
+   ]
   },
   "C": {
    "plan_no": "20",
@@ -366,7 +376,12 @@
     "3/4": "4 first in 42 of 42",
     "5/6": "5 first in 33 of 33"
    },
-   "offset_s": 0.0
+   "offset_s": 0.0,
+   "floating_force_off": [
+    1,
+    4,
+    8
+   ]
   },
   "D": {
    "plan_no": "34",
@@ -455,7 +470,11 @@
     "3/4": "4 first in 8 of 8",
     "5/6": "5 first in 5 of 5"
    },
-   "offset_s": 0.0
+   "offset_s": 0.0,
+   "floating_force_off": [
+    4,
+    8
+   ]
   },
   "E": {
    "plan_no": "37",
@@ -544,7 +563,13 @@
     "3/4": "4 first in 4 of 4",
     "5/6": "5 first in 2 of 2"
    },
-   "offset_s": 0.0
+   "offset_s": 0.0,
+   "floating_force_off": [
+    1,
+    4,
+    5,
+    8
+   ]
   },
   "F": {
    "plan_no": "17",
@@ -606,7 +631,10 @@
      "fixed": 0.0
     }
    },
-   "offset_s": 0.0
+   "offset_s": 0.0,
+   "floating_force_off": [
+    8
+   ]
   },
   "G": {
    "plan_no": "31",
@@ -695,7 +723,12 @@
     "3/4": "4 first in 67 of 67",
     "5/6": "5 first in 27 of 27"
    },
-   "offset_s": 0.0
+   "offset_s": 0.0,
+   "floating_force_off": [
+    1,
+    4,
+    8
+   ]
   }
  },
  "schedule_by_date": {
@@ -2520,7 +2553,7 @@
    0.0
   ]
  },
- "termination_label": "force_at_force_off",
+ "termination_label": "force_at_force_off_noncoord",
  "notes": {
   "plans": "letters A-G = controller plans 10, 11, 20, 34, 37, 17, 31 (Split Monitor band labels); bands read as K/M/N (plan 34) take D, O (plan 10) takes A, L (plan 37) takes E: same controller plan, split read failed its checks; B and C close within 1 s (rounding)",
   "lead_lag": "measured per plan number from T&A windows: {\"A\": {\"1/2\": \"1 first in 25 of 25\", \"3/4\": \"4 first in 23 of 23\", \"5/6\": \"5 first in 11 of 11\"}, \"B\": {\"1/2\": \"1 first in 38 of 38\", \"3/4\": \"4 first in 49 of 49\", \"5/6\": \"5 first in 26 of 26\"}, \"C\": {\"1/2\": \"1 first in 39 of 39\", \"3/4\": \"4 first in 42 of 42\", \"5/6\": \"5 first in 33 of 33\"}, \"D\": {\"1/2\": \"2 first in 5 of 7\", \"3/4\": \"4 first in 8 of 8\", \"5/6\": \"5 first in 5 of 5\"}, \"E\": {\"1/2\": \"1 first in 2 of 2\", \"3/4\": \"4 first in 4 of 4\", \"5/6\": \"5 first in 2 of 2\"}, \"F\": \"not measured: default order\", \"G\": {\"1/2\": \"2 first in 13 of 18\", \"3/4\": \"4 first in 67 of 67\", \"5/6\": \"5 first in 27 of 27\"}}",
@@ -2536,6 +2569,7 @@
    "/": 2
   },
   "phase7": "placeholder, never called",
-  "termination_label": "attempt 2 (VALIDATION.md): a phase that gapped out and rested in green until the other ring's force-off is labelled a force-off, as GDOT's Split Monitor does (train-day evidence)"
+  "termination_label": "attempt 4 (VALIDATION.md): a phase that gapped out and rested in green until its force-off is labelled force-off only in the side-street barrier group (P3/P4/P8; field: P8 rested 42 s then ended with ring 1's force-off -> force). In the Peachtree group (P1/P2/P5/P6) it stays gap (field: lagging P1 rested to the barrier -> gap).",
+  "force_off": "attempt 4 (force_off_mode.py): floating force-off per plan for phases whose p85 split never exceeded split + 0.5 s on train-day bands; others fixed"
  }
 }

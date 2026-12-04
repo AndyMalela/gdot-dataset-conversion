@@ -253,3 +253,49 @@ misses. Those misses do not move with either the gap time or the zone length:
 
 So the remaining misses are in how the controller sequences and ends phases (lagging P1; P3 at night ending at its
 force-off a third of the time in the field), not in detection.
+
+### Diagnosis before attempt 4 (train days only, 2026-12-04)
+
+The field evidence compares GDOT's per-cycle Split Monitor dots (1-hour and 10-minute windows, train day 2026-08-31,
+`debug/fetch_sm_window.py`, cache `tools/cache/split_window/`) with the T&A charts of the same cycles.
+
+1. **Labels of greens that rested until the barrier differ by barrier group.**
+   - **P8 (side-street group), 07:06:51–07:07:44:** the last vehicle left ch31 at 07:06:59. P8 then stayed green
+     about 42 s, until ring 1 (P3, still occupied) was forced off. GDOT dot: **force-off**.
+   - **P1 lagging in plan D (Peachtree group, with the coordinated phases), 20:32:00–20:32:10:** no vehicle during
+     the whole green. P1 stayed green until P6 ended at the barrier. GDOT dot: **gap-out**.
+   - In the 20:00–21:00 chart, lagging P1 ran its full 20 s split in both gap-out and force-off cycles.
+   - So "rested until the force-off = force-off" (attempts 2–3) is right for the side-street group, but not for the
+     Peachtree group. With that rule the model labels lagging P1 as force-off almost always. On the train days this
+     is P1 plan D −29 and plan G −20, at every gap time.
+2. **The controller caps some phases at their split in some plans.** The Split Monitor 85th-percentile split never
+   goes past the programmed split for, e.g., P1 in plan E (12 train bands; avg 14.6 s, p85 15.0 s for a 15 s
+   split). In plan A, P1 is over its split in all 29 bands. The model uses fixed force-offs everywhere, so a phase that
+   starts early runs past its split. Model P1 in plan E: +7.4 s.
+3. **Morning permissive left turns (not changed in attempt 4):**
+   - Field: 5–7 % of NB left vehicles at 07:00–10:00 cross outside the protected arrow (count zone ch65, train-day
+     charts).
+   - Model: 26–37 % in the same hours.
+   - Fewer vehicles are left for the protected arrow, so model P1 in plan A gaps out early. Kept for a later
+     attempt (driver gap acceptance).
+
+## Attempt 4 — registered 2026-12-04, before its fit and validation run
+
+**Two changes, both from timing evidence, not from validation statistics:**
+
+1. **Termination label:** the rule from attempt 2 now applies only in the side-street barrier group (P3/P4/P8). A
+   resting phase in the Peachtree group keeps "gap".
+   - `signal.json` `"termination_label": "force_at_force_off_noncoord"`.
+   - Engine option in `nema.py`; behaviour unchanged.
+2. **Floating force-off per plan:** `force_off_mode.py` applies 137's rule per (phase, plan) instead of per phase.
+   - **Rule:** floating when the Split Monitor p85 split is ≤ split + 0.5 s in every train-day band of that plan
+     where the phase was served.
+   - **Result:** A: P4, P8; B: P1, P4, P5, P8; C: P1, P4, P8; D: P4, P8; E: P1, P4, P5, P8; F: P8;
+     G: P1, P4, P8. All other phases keep the fixed force-off.
+   - **Deviation from 137, disclosed:** 137 applied the rule per phase, so a phase there is floating in all plans
+     or none.
+
+**Unchanged:** zone lengths (attempt 3), demand and network.
+
+**Then:** refit max recall and passage on the train days (`validate.py fit-passage`). Then `run` + `score` on the
+same validation days, with the criteria unchanged.
