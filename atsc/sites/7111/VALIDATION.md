@@ -491,3 +491,34 @@ come from vehicles rather than from a long gap time?
   plans, the daytime P3 gets worse.
 - **Open issue:** why the field keeps the Collier left green long in the daytime plans (field idle tail 2–5 s with
   fewer vehicles per green than the model).
+
+## Attempt 7 — registered 2026-12-04, before its calibration runs, passage fit and validation run
+
+**Base:** attempt 6 settings. These include the P3 night cap, which is field evidence.
+
+**Change 1 — how readily drivers turn left on the flashing yellow arrow** (`calibrate_permissive.py`):
+- **Field:** share of left turners crossing outside their protected arrow, per window time. Train-day Step-3
+  charts; count zones ch65 (NB left) and ch97 (SB left).
+
+  | window | NB left | SB left |
+  |---|---|---|
+  | 07:00 | 0.06 | 0.92 |
+  | 08:30 | 0.07 | 0.64 |
+  | 10:00 | 0.05 | 0.88 |
+  | 12:00 | 0.30 | 0.55 |
+  | 13:30 | 0.18 | 0.66 |
+  | 15:00 | 0.57 | 0.68 |
+  | 17:00 | 0.60 | 0.64 |
+  | 18:30 | 0.39 | 0.76 |
+
+- **Model:** the same share from the stop-line crossings, the hour starting at each window time, 4 train weekdays.
+- **Grid:** SUMO `jmTimegapMinor` {1, 2, 3, 4, 5, 6} s (default 1 s), for all vehicles.
+- **Rule:** smallest mean |model − field| over the 16 window × movement cells with ≥ 10 field vehicles.
+- **Note:** the setting applies to every vehicle, so right turns on red and driveway exits are affected too. This is
+  disclosed.
+
+**Change 2:** refit max recall and passage on the train days by the unchanged rule.
+
+**Then:** `run` + `score` on the same validation days, with the criteria unchanged.
+- If the refit gap times are still at the 12 s edge, attempt 7 stops there and reports it. A direct gap-time
+  measurement would then be registered as attempt 8.
