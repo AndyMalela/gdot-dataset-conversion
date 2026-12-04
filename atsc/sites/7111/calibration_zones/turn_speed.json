@@ -1,0 +1,40 @@
+{
+ "days": [
+  "2026-09-02",
+  "2026-09-14",
+  "2026-09-23",
+  "2026-10-06"
+ ],
+ "field": {
+  "headway_s": 1.88,
+  "green_s_per_veh": 2.72
+ },
+ "sim": {
+  "None": {
+   "headway_s": 1.5,
+   "green_s_per_veh": 2.53,
+   "n": 6102
+  },
+  "8.0": {
+   "headway_s": 1.5,
+   "green_s_per_veh": 2.57,
+   "n": 6102
+  },
+  "6.5": {
+   "headway_s": 1.5,
+   "green_s_per_veh": 2.62,
+   "n": 6103
+  },
+  "5.0": {
+   "headway_s": 1.5,
+   "green_s_per_veh": 2.7,
+   "n": 6113
+  },
+  "4.0": {
+   "headway_s": 2.0,
+   "green_s_per_veh": 2.77,
+   "n": 6124
+  }
+ },
+ "chosen_m_s": 4.0
+}

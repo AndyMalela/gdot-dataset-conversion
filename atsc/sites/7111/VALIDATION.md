@@ -451,3 +451,43 @@ per-cycle evidence above.
 **Reading:** the night cap is supported by the field, and it fixes the night. What is left is the single gap time per
 phase, shared by all plans: the day plans need 12 s, the night now needs less. So far the model has found no physical
 cause for the day plans' long Collier-left greens.
+
+### Discharge check after attempt 6 (train days only, 2026-12-04) — no attempt 7 registered
+
+**Question:** do Collier left turners (P3) discharge more slowly in the field, so that the field's long daytime greens
+come from vehicles rather than from a long gap time?
+
+**Field** (39 one-minute T&A windows over daytime P3 greens, 13 train days × 10:00 / 13:30 / 17:00;
+`debug/pull_p3_1min_7111.py`; count zones ch81 / ch82, exact at about 17 px/s):
+- First vehicle at the count zone: 5.5 s after green start.
+- Per lane: median 3.0 s between vehicles (p25 2.4 s).
+- Both lanes together: median 1.88 s; 2.72 green seconds per vehicle.
+
+**Model** (`calibrate_turn_speed.py`, 4 train days, P3 greens 09:30–17:30):
+- Both lanes together: median 1.5 s; 2.53 green seconds per vehicle; idle time after the last vehicle about 8 s
+  (field 2–5 s, `p3_discharge.py`).
+- **Turn-speed grid** (left-turn path speed, SUMO default 9.4–10.5 m/s):
+
+  | turn speed | median headway | green s per vehicle |
+  |---|---|---|
+  | 8 m/s | 1.5 s | 2.57 |
+  | 6.5 m/s | 1.5 s | 2.62 |
+  | 5 m/s | 1.5 s | 2.70 |
+  | 4 m/s | 2.0 s | 2.77 |
+
+  The headway moves in 0.5 s steps (model step).
+
+**Reading:**
+- The field discharges somewhat more slowly: about 10–25 % more green per vehicle, and a short idle tail.
+- The model only reaches the field's values at 4–5 m/s (9–11 mph), a very slow turn for a double left. Its discharge
+  is also partly limited by the single upstream Collier lane.
+- So this is not a clear physical cause, and no turn-speed change is made.
+- `run.py` now accepts `lane_max_speed` overrides (off by default, nothing set).
+
+**Status of 7111 validation:**
+- Six registered attempts; none accepted.
+- **Best by the pass criteria: attempt 5.** V1 PASS (30/35, worst 5.9 s); V2 FAIL (27/35, worst 35: P3 at night).
+- **Attempt 6** fixes the night P3 with field evidence (cap at the split). Because one gap time is shared by all
+  plans, the daytime P3 gets worse.
+- **Open issue:** why the field keeps the Collier left green long in the daytime plans (field idle tail 2–5 s with
+  fewer vehicles per green than the model).

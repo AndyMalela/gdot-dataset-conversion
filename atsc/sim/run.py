@@ -45,6 +45,13 @@ def start(site_dir, routes, begin, end, gui=False, step=1.0, seed=1, extra=()):
            "--no-step-log", "true", "--duration-log.disable", "true",
            "--time-to-teleport", "300", *extra]
     conn.start(cmd)
+    # lane speed overrides (7111 attempt 7: Collier double-left turn speed calibrated to the field discharge):
+    # sim.json "lane_max_speed" {lane id: m/s}; a calibration run may pass ATSC_LANE_SPEED_<sid> (JSON) instead
+    simcfg = site_dir / "sim.json"
+    ls = os.environ.get(f"ATSC_LANE_SPEED_{sid}")
+    ls = _json.loads(ls) if ls else (_json.loads(simcfg.read_text()).get("lane_max_speed", {}) if simcfg.exists() else {})
+    for lane, v in ls.items():
+        conn.lane.setMaxSpeed(lane, float(v))
     import json
     tls = json.loads((site_dir / "signal.json").read_text())["tls"]
     # any other signal in the network is outside the study: unsignalised (GEOMETRY.md)
