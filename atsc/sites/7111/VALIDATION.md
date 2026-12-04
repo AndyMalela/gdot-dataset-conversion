@@ -399,3 +399,33 @@ with field vs model CLEAR time:
 - The model's P3 greens are about 4–5 s longer and end by gap. The 12 s effective gap time holds them after the
   last car.
 - The same gap time is needed for the daytime plans, where the field runs P3 close to its force-off.
+
+### Evidence before attempt 6 (train days only, 2026-12-04)
+
+Per-cycle Split Monitor dots at night (`night_max.py`, `debug/pull_sm_night_7111.py`):
+- **Windows:** 13 train days, 22:00–24:00 (plan E) and 00:30–03:30 (plan F).
+- **Reader limit:** it finds the blue force-off dots reliably but misses some of the faint olive gap-out dots. So only
+  durations are used, not shares.
+
+**What the dots show:**
+- **Collier left (P3), force-off cycles:**
+  - Plan E (split 20 s): median 22.2 s, most common 20–21 s, 203 cycles.
+  - Plan F (split 18 s): median 18.9 s, most common 18–19 s, 112 cycles.
+- **Driveway (P4), which runs just before P3:** skipped in about two-thirds of night cycles.
+- With the fixed force-off the model uses, P3 would then start early and could run up to about 50 s. Instead, the
+  field cuts P3 at about its own split.
+- **A different hypothesis is not supported:** a fixed maximum green below the split. The force-off durations sit at
+  the split, not below it.
+- **Why the attempt-4 rule missed this:** it labelled P3 E/F as fixed because the p85 split is above the split in most
+  bands. That comes from a minority of long cycles: 90th percentile 30.5 s (E) and 23.4 s (F).
+
+## Attempt 6 — registered 2026-12-04, before its fit and validation run
+
+**One change:** P3 gets a floating force-off (green capped at split − yellow − red) in plans E and F, from the
+per-cycle evidence above.
+- Everything else is as in attempt 5.
+- **Disclosed:**
+  - The rule source differs from attempt 4's p85 rule (per-cycle force-off durations instead).
+  - The minority of long P3 cycles at night will not be reproduced.
+
+**Then:** refit max recall and passage on the train days, then `run` + `score` with the criteria unchanged.

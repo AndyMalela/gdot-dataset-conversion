@@ -566,6 +566,7 @@
    "offset_s": 0.0,
    "floating_force_off": [
     1,
+    3,
     4,
     5,
     8
@@ -633,6 +634,7 @@
    },
    "offset_s": 0.0,
    "floating_force_off": [
+    3,
     8
    ]
   },
@@ -2570,6 +2572,6 @@
   },
   "phase7": "placeholder, never called",
   "termination_label": "attempt 4 (VALIDATION.md): a phase that gapped out and rested in green until its force-off is labelled force-off only in the side-street barrier group (P3/P4/P8; field: P8 rested 42 s then ended with ring 1's force-off -> force). In the Peachtree group (P1/P2/P5/P6) it stays gap (field: lagging P1 rested to the barrier -> gap).",
-  "force_off": "attempt 4 (force_off_mode.py): floating force-off per plan for phases whose p85 split never exceeded split + 0.5 s on train-day bands; others fixed"
+  "force_off": "attempt 4 (force_off_mode.py): floating force-off per plan for phases whose p85 split never exceeded split + 0.5 s on train-day bands; others fixed; attempt 6: P3 also floating in plans E and F (per-cycle Split Monitor force-off dots at night cluster at the programmed split: night_max.py, VALIDATION.md attempt 6)"
  }
 }
