@@ -545,3 +545,20 @@ loaded.
   so offset 0 is used — **ASSUMPTION**. At night it hardly matters.
 - **Windows skipped:** three windows on 09-23 (15:00, 17:00, 18:30), where 7110 ran plan 20 while 7111 ran plan 31.
 - **7110's check direction differs by 2–12 s**, because its pretimed P1/P5 are averages.
+
+## Step 6 — stop-bar zone length measured (attempt 3, 2026-12-04)
+
+- **Why:** attempts 1–2 needed a 12 s gap time on four phases. A night chart showed a waiting Collier left-turner
+  keeping the zone "on" 8–10 s after green; a 12 m zone in the model clears in about 5–6 s.
+- **Field data:** 48 new train-day T&A charts with stop-bar presence (8 days × 07:00, 10:00, 13:30, 17:00, 20:30,
+  23:00; `debug/pull_occ_7111.py`, cache `tools/cache/tna_events/7111_*`).
+- **Reader:** `calibrate_zones.py read()`. It is the 137 event reader plus one fix: a grey "off" mark that spans the
+  whole row is a colour edge, not a vehicle. Grid lines that split one green are merged.
+- **Rule:** the 137 rule (median single-vehicle occupancy inside its own green; closest model median on a grid).
+  The grid was 8–48 m; the driveway zones are capped at their 47 m lane.
+- **Result:** ch1 36 m, ch9 36 m, ch10 30 m, ch19 30 m, ch31 30 m, ch11/ch12 8 m (grid edge; driveway speed of
+  10 mph assumed). Written to `detectors.json` (`zone_m`, `zone_m_source`). The P2/P6 zones keep 12 m.
+- **Side finding:**
+  - The NB left presence zone ch1 shows about a third of the vehicles that its count zone ch65 shows.
+  - TMC NB_L follows ch65, so the model's demand is right. Not changed.
+- **Effect:** see VALIDATION.md, attempt 3 (not accepted; the gap-time fit is unchanged).
