@@ -165,3 +165,36 @@ The fit gave the same settings as attempt 1: max recall B: P3, P8; passage 12/12
   plans: night greens run long while daytime phases still gap out too often.
 
 Next (train days only, before registering attempt 3): diagnose by plan — field T&A vs sim for P1/P3 in plans A, E, F.
+
+### Diagnosis before attempt 3 (train days only, 2026-12-04)
+
+- **Train-day fit table** (`validation/passage_runs.csv`, attempt-1 fit runs): with short gap times (2–4 s) the
+  simulated daytime side-street and left-turn greens are 7–25 s shorter than the field's. The field runs them close
+  to their force-off. At night the 12 s gap time makes the greens too long (P1 plans E/F).
+- **How simulated greens end** (6 train days, attempt-2 settings, diagnostic only): P3 at night gaps out on its own
+  in 88–94 % of cycles. The field logs 33 % force-offs there. Resting at the barrier is only 5–10 %, so another
+  label change cannot explain it.
+- **Field charts** (Timing & Actuation with stop-bar presence, train days):
+  - Night, Collier left: a car waiting on the zone stays "on" for 8–10 s after the green starts. In a 12 m model
+    zone it would clear in about 5–6 s. This points to a longer zone than the 12 m assumed.
+  - Morning, NB left (ch1): the presence zone shows only about a third of the vehicles that the count zone (ch65)
+    shows. The model's single zone at the stop line sees every vehicle (as the count zone does). Reported; not
+    changed.
+  - The counts in the model come from the count zones (chart rows match the TMC numbers), so demand is not the cause.
+
+## Attempt 3 — registered 2026-12-04, before its zone fit, passage fit and validation run
+
+**One change: the stop-bar zone length.** It was 12 m (assumed, not published). It is now measured per zone with
+the method accepted at 137 (`atsc/sites/137/calibrate_zones.py`):
+- **Field:** single-vehicle zone occupancy. This is the median time "on" of activations that start and end inside
+  one green of the zone's own phase and last under 10 s. Taken from 48 train-day 5-min T&A windows: 8 days ×
+  07:00, 10:00, 13:30, 17:00, 20:30, 23:00 (`debug/pull_occ_7111.py`).
+- **Model:** the same measurement on simulated detector logs, zone length grid 8, 12, 16, 20, 24, 30, 36, 48 m.
+  Runs are on 6 train weekdays, 06:00–24:00, GDOT plan. Per zone, the length with the closest median is chosen.
+- **Zones measured:** ch1 (P1), ch9/ch10 (P3), ch11/ch12 (P4), ch19 (P5), ch31 (P8). The P2/P6 zones keep 12 m.
+- The grid goes to 48 m, beyond 137's 36 m, in case the field values lie past 36 m. This is disclosed.
+- Nothing in the zone fit reads gap-out shares or any other validation statistic.
+
+**Then:** refit max recall and passage on the train days by the unchanged rule (`validate.py fit-passage`). Then
+`run` + `score` on the same validation days, with the criteria unchanged. If the fitted gap times still sit at the
+12 s edge, that is reported as is.
