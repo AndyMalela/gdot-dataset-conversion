@@ -1,0 +1,160 @@
+{
+ "source": "intersections/7111/config/detectors.csv (GDOT ATSPM configuration table, 2026-11-22); lanes from the user's imagery check (MODEL_LOG Steps 1b-1c)",
+ "tls": "7111",
+ "stopbar_zone_m": {
+  "value": 12.0,
+  "assumption": "not published (Matrix zone positions/lengths are not in ATSPM); same 40 ft zone as assumed at 137 and 7065"
+ },
+ "approaches": {
+  "NB": {
+   "edge": "P12_nb",
+   "lanes": "TR T L"
+  },
+  "SB": {
+   "edge": "P10_sb",
+   "lanes": "TR T T L"
+  },
+  "EB": {
+   "edge": "C_in",
+   "lanes": "TR L L"
+  },
+  "WB": {
+   "edge": "D_in",
+   "lanes": "TR L"
+  }
+ },
+ "detectors": [
+  {
+   "phase": 1,
+   "leg": "NB",
+   "kind": "stopbar",
+   "lane": 2,
+   "ch": 1,
+   "hardware": "Wavetronix Matrix",
+   "note": "711101 stop bar presence, NB left lane (P1, permissive in P6)",
+   "zone_m": 30.0,
+   "into_junction": 4.0
+  },
+  {
+   "phase": 3,
+   "leg": "EB",
+   "kind": "stopbar",
+   "lane": 1,
+   "ch": 9,
+   "hardware": "Wavetronix Matrix",
+   "note": "711109 stop bar presence, Collier left lane 1 (P3)",
+   "zone_m": 8.0,
+   "into_junction": 20.0
+  },
+  {
+   "phase": 3,
+   "leg": "EB",
+   "kind": "stopbar",
+   "lane": 2,
+   "ch": 10,
+   "hardware": "Wavetronix Matrix",
+   "note": "711110 stop bar presence, Collier left lane 2 (P3)",
+   "zone_m": 8.0,
+   "into_junction": 20.0
+  },
+  {
+   "phase": 4,
+   "leg": "WB",
+   "kind": "stopbar",
+   "lane": 1,
+   "ch": 11,
+   "hardware": "Wavetronix Matrix",
+   "note": "711111 stop bar presence, driveway left lane (P4)",
+   "zone_m": 8.0,
+   "into_junction": 0.0
+  },
+  {
+   "phase": 4,
+   "leg": "WB",
+   "kind": "stopbar",
+   "lane": 0,
+   "ch": 12,
+   "hardware": "Wavetronix Matrix",
+   "note": "711112 stop bar presence, driveway through+R lane (P4)",
+   "zone_m": 8.0,
+   "into_junction": 0.0
+  },
+  {
+   "phase": 5,
+   "leg": "SB",
+   "kind": "stopbar",
+   "lane": 3,
+   "ch": 19,
+   "hardware": "Wavetronix Matrix",
+   "note": "711119 stop bar presence, SB left lane (P5, permissive in P2)",
+   "zone_m": 16.0,
+   "into_junction": 20.0
+  },
+  {
+   "phase": 8,
+   "leg": "EB",
+   "kind": "stopbar",
+   "lane": 0,
+   "ch": 31,
+   "hardware": "Wavetronix Matrix",
+   "note": "711131 stop bar presence, Collier through+R lane (P8)",
+   "zone_m": 36.0,
+   "into_junction": 0.0
+  },
+  {
+   "phase": 2,
+   "leg": "SB",
+   "kind": "stopbar",
+   "lane": 0,
+   "ch": 69,
+   "hardware": "Wavetronix Matrix",
+   "note": "711169 lane-by-lane COUNT zone, SB through lane (outer, shared with R turns). DEVIATION: modelled as a presence zone; the field has no stop-bar presence on P2 (coordinated)"
+  },
+  {
+   "phase": 2,
+   "leg": "SB",
+   "kind": "stopbar",
+   "lane": 1,
+   "ch": 70,
+   "hardware": "Wavetronix Matrix",
+   "note": "711170 lane-by-lane COUNT zone, SB through lane. DEVIATION: modelled as a presence zone"
+  },
+  {
+   "phase": 2,
+   "leg": "SB",
+   "kind": "stopbar",
+   "lane": 2,
+   "ch": 71,
+   "hardware": "Wavetronix Matrix",
+   "note": "711171 lane-by-lane COUNT zone, SB through lane. DEVIATION: modelled as a presence zone"
+  },
+  {
+   "phase": 6,
+   "leg": "NB",
+   "kind": "stopbar",
+   "lane": 0,
+   "ch": 101,
+   "hardware": "Wavetronix Matrix",
+   "note": "7111101 lane-by-lane COUNT zone, NB through lane (outer, shared with R turns). DEVIATION: modelled as a presence zone; the field has no stop-bar presence on P6 (coordinated)"
+  },
+  {
+   "phase": 6,
+   "leg": "NB",
+   "kind": "stopbar",
+   "lane": 1,
+   "ch": 102,
+   "hardware": "Wavetronix Matrix",
+   "note": "7111102 lane-by-lane COUNT zone, NB through lane. DEVIATION: modelled as a presence zone"
+  }
+ ],
+ "not_modelled": {
+  "lane_by_lane_counts": "count-only zones ch65 (NB L), ch81/82 (EB L), ch85/86 (WB L, TR), ch97 (SB L), ch117 (EB TR): counting only in the field (no calls); they are the source of the turning-movement report, not controller inputs",
+  "exit_zones": "ch107/108 (north), ch123 (east), ch75-77 (south), ch91 (west): counting only; used for the through/right split (Step 3)",
+  "advance": "ch3 (SB) and ch21 (NB) Wavetronix Advance at 260 ft: 'Advanced Count' only, and their counts are broken (Step 0); not used for control"
+ },
+ "notes": {
+  "field_vs_model": "In the field, P2 and P6 (Peachtree through, coordinated) have no stop-bar presence zone; the model turns their stop-line count zones into presence zones so every controller (incl. RL) reads the same kind of input, as at 137. GDOT's coordinated plan does not use them (P2/P6 never gap out).",
+  "right_filter": "zones whose note contains 'right' are dropped from queue features (atsc/sim/maxpressure.py, atsc/rl/agent.py; 137 lesson 2026-11-16). 7111 has no right-only lane, so no note contains the word."
+ },
+ "zone_m_source": "attempt 8 (calibrate_calls.py): per phase, zone length L and reach J past the stop line fitted to the field PHASE CALL (events 43/44: call length inside green, clear time of the call on at green start), 50 train-day T&A windows"
+}

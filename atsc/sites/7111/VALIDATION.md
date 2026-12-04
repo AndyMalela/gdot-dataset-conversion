@@ -619,3 +619,34 @@ here, as registered.
 - `jmTimegapMinor` 4 s.
 
 **Then:** `run` + `score` on the same validation days, with the criteria unchanged.
+
+## Results — attempt 8 (run 2026-12-04)
+
+**Zone fit to the phase call** (`calibration_zones/sim_calls.json`): the model cannot hold the call as long as the
+field.
+
+| phase | call clear time, field | model (best grid point) |
+|---|---|---|
+| P3 | 14.7 s | 10.5 s |
+| P4 | 13.0 s | 8.0 s |
+| P5 | 8.1 s | 4.0 s |
+| P8 | 33.4 s | 10.5 s |
+
+**Validation:**
+- **V1:** 8/35 within 3 s, worst 20.9 s → **FAIL**.
+- **V2:** 12/35 within 15 points, worst 75 → **FAIL**.
+- **Not accepted.** With the measured 3 s gap time, side-street and left-turn greens are far too short, by up to 21 s
+  (P8 plan G). Files: `validation/attempt8/`.
+
+**Why — the call events cannot be read as detector occupancy:**
+- Example, P8, 2026-08-31 07:02:12–07:02:59: the call (43 at 07:01:20 → 44 at 07:02:58) stayed on through
+  07:02:25–07:02:52.
+- In that time no P8 detector shows a vehicle: not ch31 (presence), ch117 (count) or ch123 (exit).
+- So the field call is held by something the charts do not show: detector memory or another input. The model has no
+  equivalent.
+- The ~3 s tails at the end of gap-out greens are still a real reading of the gap timer.
+- The fitted 12 s gap time of attempts 1–7 is therefore not just a stand-in for longer zones. It reproduces a call
+  that the field holds without visible vehicles.
+
+**Working model files restored to attempt 7:** `sim.json` from `validation/attempt7/`, zones from attempt 5
+(`validation/attempt5/detectors_attempt5.json`). `signal.json` is unchanged since attempt 7.
