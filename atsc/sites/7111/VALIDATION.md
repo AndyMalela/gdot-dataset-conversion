@@ -299,3 +299,32 @@ The field evidence compares GDOT's per-cycle Split Monitor dots (1-hour and 10-m
 
 **Then:** refit max recall and passage on the train days (`validate.py fit-passage`). Then `run` + `score` on the
 same validation days, with the criteria unchanged.
+
+## Results — attempt 4 (run 2026-12-04)
+
+**Passage refit (train days):** same settings again: max recall B: P3, P8; passage 12/12/12/10/12 s.
+
+**Validation:**
+- **V1:** 28/35 within 3 s, worst 5.7 s (P1 plan F) → **PASS** (first time).
+- **V2:** 28/35 within 15 points (enough), but worst 36 > 30 → **FAIL**. The pairs over 30: P3 plan A +33,
+  plan E +36, plan F +36.
+- **V3:** 30/35 → PASS (reported).
+- **V5:** PASS.
+- **Not accepted**, only because of the V2 maximum. Files: `validation/attempt4/`.
+
+**What changed against attempt 3:**
+- P1 plan D −29 → −3, plan G −20 → +5 (label rule).
+- P1 plan E: avg split +7.4 → +0.7 s, gap-outs +11 → −11 (floating force-off).
+- P5 plan E avg split +4.3 → +1.3 s.
+
+**Still off:**
+- % gap-outs: P3 plan A +33, plans E/F +36; P1 plan A +29, plan F +16; P8 plan G +22; P5 plan D −16.
+- Avg split: P1 plan F +5.7 s; P3 plans E/F +3.8 s; P8 plan G −3.7 s; P4 plans A/E/G −3.0 to −3.4 s.
+
+**Next diagnosis (train days):**
+- **Collier left at night:** in the field a waiting car keeps the zone on 8–15 s after the green starts, then the
+  green ends 2–3 s later. That end often lands on P3's short night split, hence the field's 33 % force-offs.
+- Hypothesis: the field zone reaches past the stop bar into the turn path. The model zone ends at the stop line.
+- This can be measured on the charts: the time from green start until the first waiting car's zone goes off. It
+  would be fitted together with the zone length from attempt 3.
+- **NB left in the morning:** too many permissive lefts in the model (5–7 % in the field against 26–37 %).
