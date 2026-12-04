@@ -429,3 +429,25 @@ per-cycle evidence above.
   - The minority of long P3 cycles at night will not be reproduced.
 
 **Then:** refit max recall and passage on the train days, then `run` + `score` with the criteria unchanged.
+
+## Results — attempt 6 (run 2026-12-04)
+
+**Passage refit:** max recall B: P3, P8; passage P1 12, **P3 8** (was 12), P4 12, P5 8, P8 12 s.
+
+**Validation:**
+- **V1:** 32/35 within 3 s, but worst 7.7 s (P1 plan F) > 6 → **FAIL**.
+- **V2:** 28/35 within 15 points, worst 41 (P3 plan A) → **FAIL**.
+- **V3:** 30/35 (reported).
+- **V5:** PASS.
+- **Not accepted.** Files: `validation/attempt6/`.
+
+**What the change did:**
+- **The night Collier left is fixed:** P3 plan E +33 → −10, plan F +35 → −13; avg split +4.9/+4.4 → −0.6/−0.5 s.
+- **But the gap-time refit moved P3 from 12 s to 8 s.** That one value is shared by all plans, so the daytime plans
+  got worse: P3 plan A +28 → +41, plan C +7 → +28.
+- **Knock-on effects in the same barrier group:** P8 plan G +20 → +34; P1 plan F +5.9 → +7.7 s (P1 starts earlier
+  overnight when P3 ends earlier).
+
+**Reading:** the night cap is supported by the field, and it fixes the night. What is left is the single gap time per
+phase, shared by all plans: the day plans need 12 s, the night now needs less. So far the model has found no physical
+cause for the day plans' long Collier-left greens.
